@@ -16,7 +16,8 @@ Open `index.html` through any static server, or view it on GitHub Pages. `#level
 ## Controls
 
 - Mouse, touch or keyboard: drag to look around, scroll or pinch to zoom, arrow keys and W/S, Enter to open a label, Esc to close, M for the menu.
-- Camera (optional): hand tracking with MediaPipe Hand Landmarker, run in the browser. Point to move the cursor, pinch to click, pinch and drag to look around, pinch with both hands and pull apart to zoom. Video never leaves the device.
+- On-screen buttons (▲ ◀ ▶ ▼ + −) move the view on every level, so nothing needs a drag or a two-finger gesture.
+- Camera (optional, one hand): hand tracking with MediaPipe Hand Landmarker, run in the browser. Point to move the cursor; rest on a button for 1.2 s to press it, or pinch; pinch and drag to look around. Video never leaves the device.
 
 ## Notes
 
@@ -27,9 +28,16 @@ Open `index.html` through any static server, or view it on GitHub Pages. `#level
 - The Terra Restitutio column is schematic, assembled from the cited soil literature, not a borehole log; contaminant bars are relative and illustrative.
 - The title-screen alley is drawn live at low resolution and posterised.
 
+## Title screen
+
+- The rainy alley is drawn in code (`index.html`, the `Alley` scene), not a video. Its framing, a one-point view down a wet lane with shop light on the left and a shutter in the right foreground, follows Pexels video 36920052 (wet street with shutters), used as a reference only: https://www.pexels.com/video/36920052/
+- Pixel look: the scene renders at about 270 rows, then each pixel snaps to a fixed 28-colour palette, dithering only between the two nearest colours, with a depth outline. The start transition samples the same canvas at growing block sizes.
+- The name sticker, tape and wear are made in the page with CSS and SVG filters (fractal-noise wear and displacement). The level HUD's angular collage panels follow the menus of Persona 5 (Atlus, 2016) as a style reference.
+
 ## Credits
 
 - three.js r147 (MIT)
 - MediaPipe Tasks Vision 0.10.14 (Apache 2.0)
 - Fonts: Apfel Grotezk, Gentium Book Plus, Redaction, Sedgwick Ave Display (SIL Open Font License)
 - Rock, sand and plaster textures: Poly Haven (CC0)
+- Title-screen reference: Pexels video 36920052 (Pexels licence)
