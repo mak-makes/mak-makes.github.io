@@ -41,18 +41,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #startwrap{position:absolute;left:0;right:0;bottom:calc(84px + 4vh);display:flex;flex-direction:column;align-items:center;gap:12px}
 #start{font:clamp(26px,2.2vw,36px) var(--f-pix);letter-spacing:.2em;color:var(--sodium);padding:6px 14px;text-shadow:2px 2px 0 #05090b,-1px -1px 0 #05090b,0 0 14px rgba(0,0,0,.9),0 0 22px rgba(242,169,59,.35);animation:breathe 2.4s ease-in-out infinite}
 @keyframes breathe{50%{opacity:.72}}
-.how{font:14px var(--f-hud);letter-spacing:.18em;color:#d6d3cb;display:flex;gap:.9em;align-items:center;text-shadow:1px 1px 0 #05090b,0 1px 8px #000}
+.how{font:14px var(--f-box);letter-spacing:.18em;color:#d6d3cb;display:flex;gap:.9em;align-items:center;text-shadow:1px 1px 0 #05090b,0 1px 8px #000}
 .how button{letter-spacing:.18em;border:1.5px solid var(--dim);border-radius:999px;padding:2px 10px}
-.links{position:absolute;left:max(64px,env(safe-area-inset-left,0px));bottom:calc(36px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:6px 26px;font:15px var(--f-hud);letter-spacing:.1em;text-shadow:0 1px 6px #000}
+.links{position:absolute;left:max(64px,env(safe-area-inset-left,0px));bottom:calc(36px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:6px 26px;font:15px var(--f-box);letter-spacing:.1em;text-shadow:0 1px 6px #000}
 .links a,.links button{color:#e2e2dd;text-decoration:none;letter-spacing:.1em}
 .links b{color:var(--sodium);font-weight:400;margin-right:6px}
-.util{position:absolute;right:max(40px,env(safe-area-inset-right,0px));bottom:calc(30px + env(safe-area-inset-bottom,0px));display:flex;gap:14px;align-items:center;font:14px var(--f-hud);letter-spacing:.12em;color:#e2e2dd}
+.util{position:absolute;right:max(40px,env(safe-area-inset-right,0px));bottom:calc(30px + env(safe-area-inset-bottom,0px));display:flex;gap:14px;align-items:center;font:14px var(--f-box);letter-spacing:.12em;color:#e2e2dd}
 .pill{border:2px solid currentColor;border-radius:999px;padding:6px 14px}
 #pix{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:6;pointer-events:none;opacity:0}
 
 /* ---------- level: angular collage HUD (after Persona 5's menus) with the title screen's sticker wear ---------- */
-#level{position:absolute;inset:0;z-index:1}
-#level canvas{display:block;width:100%;height:100%;touch-action:none}
+.lvlsec{position:absolute;inset:0;z-index:1}
+.lvlsec canvas{display:block;width:100%;height:100%;touch-action:none}
 .hud{position:absolute;z-index:3;color:#fff}
 .worn{filter:url(#wearlight) drop-shadow(0 4px 4px rgba(0,0,0,.4))}
 .slab{background:#111;clip-path:polygon(2% 0,100% 6%,97% 100%,0 92%)}
@@ -72,12 +72,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #seasons button[aria-pressed="true"]{background:#111;color:#fff;transform:rotate(-3deg)}
 .board{display:flex;gap:4px;align-items:flex-end}
 .board .h{display:none}
-#prayers{display:flex;gap:4px;align-items:flex-end}
-#prayers button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 16px 8px;background:#111;color:#fff;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);flex:none;transition:transform .15s}
-#prayers button b{font:14px var(--f-box);letter-spacing:.14em;font-weight:400;color:#bbb}#prayers button span{font:26px var(--f-hud);font-variant-numeric:tabular-nums}
-#prayers button[aria-pressed="true"]{background:var(--level);transform:translateY(-10px) rotate(-3deg) scale(1.12)}
-#prayers button[aria-pressed="true"] b{color:#fff}
-.receipt{right:max(24px,env(safe-area-inset-right,0px));bottom:calc(30px + env(safe-area-inset-bottom,0px));background:#111;padding:16px 26px 18px 36px;clip-path:polygon(6% 0,100% 0,100% 100%,0 100%);transform:rotate(-2deg);font:15px/1.7 var(--f-hud);letter-spacing:.08em;font-variant-numeric:tabular-nums;min-width:250px}
+.pills{display:flex;gap:4px;align-items:flex-end}
+.pills button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 16px 8px;background:#111;color:#fff;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);flex:none;transition:transform .15s}
+.pills button b{font:14px var(--f-box);letter-spacing:.14em;font-weight:400;color:#bbb}.pills button span{font:26px var(--f-box);font-variant-numeric:tabular-nums}
+.pills button[aria-pressed="true"]{background:var(--level);transform:translateY(-10px) rotate(-3deg) scale(1.12)}
+.pills button[aria-pressed="true"] b{color:#fff}
+.receipt{right:max(24px,env(safe-area-inset-right,0px));bottom:calc(30px + env(safe-area-inset-bottom,0px));background:#111;padding:16px 26px 18px 36px;clip-path:polygon(6% 0,100% 0,100% 100%,0 100%);transform:rotate(-2deg);font:15px/1.7 var(--f-box);letter-spacing:.08em;font-variant-numeric:tabular-nums;min-width:250px}
 .receipt .t{font:22px var(--f-pix);color:var(--level);letter-spacing:.14em}
 .receipt .r{display:flex;justify-content:space-between;gap:16px}
 .receipt .note{font-size:12px;line-height:1.4;margin-top:6px;color:#aaa}
@@ -86,34 +86,34 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .spot:hover,.spot:focus-visible{transform:scale(1.2) rotate(10deg)}
 .spot-label{position:absolute;z-index:2;font:18px var(--f-pix);letter-spacing:.12em;background:#111;color:#fff;padding:6px 18px 4px 12px;clip-path:polygon(0 0,100% 0,90% 100%,0 100%);transform:translate(30px,-50%) rotate(-4deg);pointer-events:none;white-space:nowrap}
 /* speech bubble: a skewed white slab on a black offset, its notch points at what it describes */
-#bubble{position:absolute;z-index:4;left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(860px,calc(100% - 32px));color:#111;--tx:50%;padding:58px 64px 52px}
-#bubble .back,#bubble .face{position:absolute;inset:0;clip-path:polygon(0 18%,calc(var(--tx) - 26px) 13%,var(--tx) 0,calc(var(--tx) + 20px) 12%,96% 8%,100% 84%,4% 94%)}
-#bubble .back{background:#111;inset:-9px;transform:rotate(-1.5deg)}
-#bubble .face{background:#fff}
-#bubble .tail{display:none}
-#level.talking .receipt,#level.talking .views{opacity:0;pointer-events:none}
+.bubble{position:absolute;z-index:4;left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(860px,calc(100% - 32px));color:#111;--tx:50%;padding:58px 64px 52px}
+.bubble .back,.bubble .face{position:absolute;inset:0;clip-path:polygon(0 18%,calc(var(--tx) - 26px) 13%,var(--tx) 0,calc(var(--tx) + 20px) 12%,96% 8%,100% 84%,4% 94%)}
+.bubble .back{background:#111;inset:-9px;transform:rotate(-1.5deg)}
+.bubble .face{background:#fff}
+.bubble .tail{display:none}
+.lvlsec.talking .receipt,.lvlsec.talking .views{opacity:0;pointer-events:none}
 .receipt,.views{transition:opacity .2s}
-#bubble .tag{position:absolute;top:-6px;left:26px;font:700 28px var(--f-title);background:var(--level);color:#fff;padding:6px 18px;transform:rotate(-6deg);clip-path:polygon(0 0,100% 10%,96% 100%,3% 88%);z-index:2}
-#bubble .txt{position:relative;font:clamp(19px,1.65vw,25px)/1.5 var(--f-hud);min-height:3em;transform:rotate(-1deg)}
-body.readable #bubble .txt{font-family:var(--f-text)}
-#bubble .nav{position:absolute;right:70px;bottom:44px;font:18px var(--f-pix);color:var(--level)}
-#bubble .x{position:absolute;right:58px;top:42px;font:16px var(--f-hud);color:#555;padding:4px 8px;z-index:2}
+.bubble .tag{position:absolute;top:-6px;left:26px;font:700 28px var(--f-title);background:var(--level);color:#fff;padding:6px 18px;transform:rotate(-6deg);clip-path:polygon(0 0,100% 10%,96% 100%,3% 88%);z-index:2}
+.bubble .txt{position:relative;font:clamp(19px,1.65vw,25px)/1.5 var(--f-hud);min-height:3em;transform:rotate(-1deg)}
+body.readable .bubble .txt{font-family:var(--f-text)}
+.bubble .nav{position:absolute;right:70px;bottom:44px;font:18px var(--f-pix);color:var(--level)}
+.bubble .x{position:absolute;right:58px;top:42px;font:16px var(--f-box);color:#555;padding:4px 8px;z-index:2}
 /* panels */
 .sheet{position:absolute;inset:0;z-index:8;background:rgba(10,11,12,.94);overflow:auto;padding-block:calc(48px + env(safe-area-inset-top,0px)) 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .sheet .in{max-width:720px;margin:0 auto}
 .sheet h2{font:700 40px/1 var(--f-title);margin:0 0 18px;letter-spacing:-.01em}
-.sheet h3{font:16px var(--f-hud);letter-spacing:.14em;color:var(--sodium);margin:28px 0 8px;font-weight:400}
+.sheet h3{font:16px var(--f-box);letter-spacing:.14em;color:var(--sodium);margin:28px 0 8px;font-weight:400}
 .sheet p,.sheet li{font:18px/1.6 var(--f-text);color:#e6e6e1;max-width:65ch}
-.sheet .close{position:fixed;right:max(20px,env(safe-area-inset-right,0px));top:calc(20px + env(safe-area-inset-top,0px));font:14px var(--f-hud);letter-spacing:.12em}
+.sheet .close{position:fixed;right:max(20px,env(safe-area-inset-right,0px));top:calc(20px + env(safe-area-inset-top,0px));font:14px var(--f-box);letter-spacing:.12em}
 .set{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--kerb);font:17px var(--f-text)}
-.set button{font:14px var(--f-hud);letter-spacing:.12em}
+.set button{font:14px var(--f-box);letter-spacing:.12em}
 .lvl{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--kerb)}
-.lvl span{font:14px var(--f-hud);letter-spacing:.1em;color:var(--dim)}
+.lvl span{font:14px var(--f-box);letter-spacing:.1em;color:var(--dim)}
 .lvl b{font:700 22px var(--f-title)}
-.lvl em{font:13px var(--f-hud);font-style:normal;letter-spacing:.12em;color:var(--dim)}
+.lvl em{font:13px var(--f-box);font-style:normal;letter-spacing:.12em;color:var(--dim)}
 .lvl.here em{color:var(--sodium)}
-#toast{position:absolute;z-index:9;left:50%;top:calc(24px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--panel);padding:12px 18px;border-radius:999px;font:14px var(--f-hud);letter-spacing:.1em;max-width:calc(100% - 32px);text-align:center}
-#loading{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);font:14px var(--f-hud);letter-spacing:.16em;color:var(--dim)}
+#toast{position:absolute;z-index:9;left:50%;top:calc(24px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--panel);padding:12px 18px;border-radius:999px;font:14px var(--f-box);letter-spacing:.1em;max-width:calc(100% - 32px);text-align:center}
+.loading{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);font:14px var(--f-box);letter-spacing:.16em;color:var(--dim)}
 
 /* phones: stack the title screen, keep everything thumb-reachable */
 @media (max-width:760px),(max-aspect-ratio:3/4){
@@ -128,15 +128,27 @@ body.readable #bubble .txt{font-family:var(--f-text)}
   .views{top:calc(92px + env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding:6px 2px 10px;scrollbar-width:none}
   .views button{flex:none;font-size:13px}.views button[aria-pressed="true"]{transform:rotate(-3deg)}
   .timetable{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
-  #prayers button{padding:7px 7px 6px}#prayers button span{font-size:17px}#prayers button b{font-size:10px}
+  .pills button{padding:7px 7px 6px}.pills button span{font-size:17px}.pills button b{font-size:10px}
   .receipt{right:auto;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(140px + env(safe-area-inset-bottom,0px));min-width:0;width:220px;font-size:12px;padding:10px 14px 12px 24px}
   .receipt .note{display:none}.receipt .t{font-size:16px}
   .spot-label{font-size:13px}
-  #bubble{bottom:calc(140px + env(safe-area-inset-bottom,0px));padding:48px 34px 46px}#bubble .nav{right:40px;bottom:36px}#bubble .x{right:30px;top:34px}
+  .bubble{bottom:calc(140px + env(safe-area-inset-bottom,0px));padding:48px 34px 46px}.bubble .nav{right:40px;bottom:36px}.bubble .x{right:30px;top:34px}
 }
 }
 @media (prefers-reduced-motion:reduce){#start,.spot{animation:none}}
 body.reduce #start,body.reduce .spot{animation:none}
+button.lvl{width:100%;text-align:left;color:inherit;background:none;border:0;border-bottom:1px solid var(--kerb);cursor:pointer}
+button.lvl:hover b,button.lvl:focus-visible b{color:var(--sodium)}
+.pills{flex-wrap:wrap;justify-content:center}
+.bar{display:inline-block;height:9px;background:var(--level);vertical-align:-1px}
+.hud-right button:nth-child(3){transform:rotate(-2deg)}
+#show .board .h{display:none}
+@media (max-width:760px),(max-aspect-ratio:3/4){.hud-right .lg{display:none}.hud-right button{padding:9px 12px 10px}.hud-tag .hand{font-size:30px}}
+#show .pills button span{font:22px var(--f-pix);letter-spacing:.1em}
+@media (max-width:760px),(max-aspect-ratio:3/4){#show .pills button span{font-size:14px}}
+#show .timetable{left:max(24px,env(safe-area-inset-left,0px));transform:none;align-items:flex-start;max-width:calc(100% - 480px)}
+#show .pills{justify-content:flex-start}
+@media (max-width:760px),(max-aspect-ratio:3/4){.hud-tag .hand{font-size:28px}.hud-right button{font-size:12px;padding:8px 11px 9px}.bubble .tag{font-size:18px;max-width:80%}#show .timetable{left:max(10px,env(safe-area-inset-left,0px));max-width:calc(100% - 20px)}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wear" x="-5%" y="-5%" width="110%" height="110%">
@@ -152,18 +164,29 @@ body.reduce #start,body.reduce .spot{animation:none}
 <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
 </head><body><div id="stage">
-  <section id="level" aria-label="Level 4, Iridescent Prayer" hidden>
-    <div id="loading">LOADING THE MOSQUE…</div>
+  <section id="level" class="lvlsec" aria-label="Level 4, Iridescent Prayer" hidden>
+    <div id="loading" class="loading">LOADING THE MOSQUE…</div>
     <div class="hud hud-tag slab worn"><span class="hand">LEVEL <i>4</i></span><span class="nm">10 m · IRIDESCENT PRAYER</span></div>
-    <div class="hud hud-right"><button id="btn-settings" type="button" class="worn">OPTIONS</button><button id="btn-menu" type="button" class="worn">MENU</button></div>
+    <div class="hud hud-right"><button id="btn-settings" type="button" class="worn">OPTIONS</button><button id="btn-menu" type="button" class="worn">MENU</button><button type="button" class="worn js-next" aria-label="Next level"><span class="lg">NEXT </span>›</button></div>
     <div class="hud views" id="views" role="group" aria-label="Views"></div>
     <div class="hud timetable">
       <div id="seasons" role="group" aria-label="Day of the year"></div>
-      <div class="board"><span class="h" aria-hidden="true">PRAYER</span><div id="prayers" role="group" aria-label="Prayer time"></div></div>
+      <div class="board"><span class="h" aria-hidden="true">PRAYER</span><div id="prayers" class="pills" role="group" aria-label="Prayer time"></div></div>
     </div>
     <div class="hud receipt worn" id="readout" aria-live="polite"></div>
     <div id="spots"></div>
-    <div id="bubble" hidden role="dialog" aria-live="polite"><div class="back"></div><div class="face"></div><div class="tail"></div><div class="tag" id="b-tag"></div><button class="x" id="b-x" type="button" aria-label="Close">✕</button><div class="txt" id="b-txt"></div><div class="nav" id="b-nav"></div></div>
+    <div id="bubble" class="bubble" hidden role="dialog" aria-live="polite"><div class="back"></div><div class="face"></div><div class="tail"></div><div class="tag" id="b-tag"></div><button class="x" id="b-x" type="button" aria-label="Close">✕</button><div class="txt" id="b-txt"></div><div class="nav" id="b-nav"></div></div>
+  </section>
+
+  <section id="show" class="lvlsec" aria-label="Level" hidden>
+    <div id="s-loading" class="loading">LOADING…</div>
+    <div class="hud hud-tag slab worn"><span class="hand">LEVEL <i id="s-n">1</i></span><span class="nm" id="s-nm"></span></div>
+    <div class="hud hud-right"><button type="button" class="worn js-set">OPTIONS</button><button type="button" class="worn js-menu">MENU</button><button type="button" class="worn js-next" aria-label="Next level"><span class="lg">NEXT </span>›</button></div>
+    <div class="hud views" id="s-views" role="group" aria-label="Views"></div>
+    <div class="hud timetable"><div class="board"><span class="h" id="s-ctl-h" aria-hidden="true"></span><div id="s-ctl" class="pills" role="group" aria-label="Controls"></div></div></div>
+    <div class="hud receipt worn" id="s-readout" aria-live="polite"></div>
+    <div id="s-spots"></div>
+    <div id="s-bubble" class="bubble" hidden role="dialog" aria-live="polite"><div class="back"></div><div class="face"></div><div class="tail"></div><div class="tag" id="s-b-tag"></div><button class="x" id="s-b-x" type="button" aria-label="Close">✕</button><div class="txt" id="s-b-txt"></div><div class="nav" id="s-b-nav"></div></div>
   </section>
 
   <section id="title" aria-label="Title screen">
@@ -200,6 +223,7 @@ body.reduce #start,body.reduce .spot{animation:none}
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/objects/Sky.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/objects/Reflector.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
 <script>/* Title-screen alley: a real-time scene drawn at low resolution and posterised, so it reads as a game background,
    framed like the rainy-alley reference (one-point view down a narrow wet lane, shop light on the left,
    pole and wires on the right, shutter in the right foreground, headlights in the haze at the far end).
@@ -500,7 +524,7 @@ const TEXT = {
     'Each layer is a quarter of a wavelength thick. Light reflecting off one layer meets light from the next, and some colours cancel out.',
     'So the colour depends on the angle the light arrives at. Change the prayer time below and watch it move.'] },
   allah: { tag: 'ALLAH', at: [0, 9.6, 17.0], pages: [
-    'The name of God, in amber glass held in lead. The qibla glass is cut away behind it, so the letters are not tinted twice.'] },
+    'The name of God, in dichroic glass held in lead. The letters use a second stack, tuned to 480 nm, so they shift colour against the 640 nm ground around them.'] },
   drum: { tag: 'DRUM WINDOWS', at: [0, 15.2, 0], pages: [
     'Sixteen windows ring the dome, cut through 45 cm of red Aswan granite.',
     'At each prayer the sun reaches a different window at a different angle. The readout below calculates the colour that comes through.'] },
@@ -568,8 +592,8 @@ $('#cam').onclick = () => {
 };
 $('#pdf').onclick = () => toast('The portfolio PDF links here once it’s exported.');
 let started = false;
-function start() {
-  if (started) return; started = true; levelInit();
+function start(lv) {
+  if (started) return; started = true; startAt = Number.isInteger(lv) ? lv : 0;
   const title = $('#title'), pix = $('#pix');
   if (S.reduce) { title.hidden = true; street.pause(); return afterTitle(); }
   const src = street.canvas;
@@ -586,13 +610,14 @@ function start() {
     if (k < 1) requestAnimationFrame(step); else { pix.style.opacity = 0; title.hidden = true; title.style.visibility = ''; afterTitle(); }
   })(t0);
 }
-function afterTitle() { $('#level').hidden = false; L.resize(); $('#btn-menu').focus({ preventScroll: true }); }
-$('#start').onclick = start;
-$('#title').addEventListener('click', e => { if (!e.target.closest('a,button')) start(); });
+let startAt = 0;
+function afterTitle() { goLevel(startAt); }
+$('#start').onclick = () => start(0);
+$('#title').addEventListener('click', e => { if (!e.target.closest('a,button')) start(0); });
 addEventListener('keydown', e => {
-  if (!$('#title').hidden && !started && !e.target.closest('a,button') && !['Tab', 'Shift', 'Alt', 'Meta', 'Control'].includes(e.key)) { e.preventDefault(); start(); }
+  if (!$('#title').hidden && !started && !e.target.closest('a,button') && !['Tab', 'Shift', 'Alt', 'Meta', 'Control'].includes(e.key)) { e.preventDefault(); start(0); }
 });
-function backToTitle() { closeSheets(); started = false; $('#level').hidden = true; $('#title').hidden = false; if (!S.reduce) setPaused(false); $('#start').focus(); }
+function backToTitle() { closeSheets(); started = false; $('#level').hidden = true; $('#show').hidden = true; $('#title').hidden = false; if (!S.reduce) setPaused(false); $('#start').focus(); }
 
 /* ---------------- sheets ---------------- */
 function openSheet(id) { closeSheets(); const s = $(id); s.hidden = false; s.querySelector('[data-close]').focus(); }
@@ -605,9 +630,8 @@ $('#menu-title').onclick = backToTitle;
 for (const [id, k] of [['#set-readable', 'readable'], ['#set-typing', 'typing'], ['#set-motion', 'reduce']]) $(id).onclick = () => { S[k] = !S[k]; store.set(k, S[k]); applySettings(); };
 applySettings();
 const LEVELS = [['1 nm', 'Metameric Void'], ['10 cm', 'Material Lens'], ['1 m', 'Biomimetic furniture'], ['10 m', 'Iridescent Prayer'], ['100 m', 'Rubble to Relief'], ['1 km', 'Terra Restitutio']];
-$('#levels').innerHTML = LEVELS.map(([s, n], i) => `<div class="lvl${i === 3 ? ' here' : ''}"><span>${i + 1} · ${s}</span><b>${n}</b><em>${i === 3 ? 'YOU ARE HERE' : 'IN THE NEXT BUILD'}</em></div>`).join('');
 $('#text-version').innerHTML = `<h2>Mar Kotb</h2><p>Materials science and engineering, designed from biology and chemistry. Email markotbb@gmail.com. GitHub mak-makes.</p>
-<p>This site is six levels, from a 1 nm light-sensing protein to a 1 km landscape. This preview has level 4.</p>
+<p>This site is six levels, from a 1 nm light-sensing protein to a 1 km landscape. Each level is one project.</p>
 <h3>LEVEL 4 · 10 M · IRIDESCENT PRAYER</h3>` + Object.values(TEXT).map(t => `<h3>${t.tag}</h3>` + t.pages.map(p => `<p>${p}</p>`).join('')).join('');
 
 /* ---------------- level 4 ---------------- */
@@ -771,7 +795,312 @@ function levelInit() {
       const x = Math.max(90, Math.min(b.width - 120, (tmp.x + 1) / 2 * w - b.left)); $('#bubble').style.setProperty('--tx', x + 'px'); }
   })(performance.now());
 }
-if (location.hash === '#level-4') start();
+/* ---------------- levels 1, 2, 3, 5, 6 ---------------- */
+const srgb = h => new THREE.Color(h).convertSRGBToLinear();
+const glbCache = {};
+function loadGLB(name) {
+  if (glbCache[name]) return glbCache[name];
+  const loader = new THREE.GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
+  return glbCache[name] = fetch('media/' + name).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })
+    .catch(() => fetch('media/' + name + '.txt').then(r => { if (!r.ok) throw 0; return r.text(); }).then(s => Uint8Array.from(atob(s.trim()), c => c.charCodeAt(0)).buffer))
+    .then(buf => new Promise((ok, no) => loader.parse(buf, '', ok, no)));
+}
+function meshes(root) { const a = []; root.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; a.push(o); } }); return a; }
+function byName(root, re) { let f = null; root.traverse(o => { if (!f && o.name && re.test(o.name.replace(/_/g, ' '))) f = o; }); return f; }
+function textSprite(txt, h) {
+  const c = document.createElement('canvas'), x = c.getContext('2d'); x.font = '48px sans-serif'; c.width = Math.ceil(x.measureText(txt).width) + 16; c.height = 64;
+  x.font = '48px ' + getComputedStyle(document.body).getPropertyValue('--f-box'); x.fillStyle = '#e8e2d6'; x.textBaseline = 'middle'; x.fillText(txt, 8, 34);
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, toneMapped: false })); s.scale.set(h * c.width / c.height, h, 1); s.center.set(0, .5); return s;
+}
+
+// Metameric Void: appearance of the two samples, computed from their spectra (fig. 2 of the study)
+const MV = [['DAYLIGHT', 'D65', '#c55762', '#c55762', 0.00, '#f2f4ff'], ['TUNGSTEN', 'A', '#d75c62', '#d0645d', 3.52, '#ffb066'],
+  ['FLUORESCENT', 'FL2', '#b76063', '#bc6a65', 3.68, '#e8f2d8'], ['SHIFTED CONE', 'D65, L cone −5 nm', '#c55762', '#c65762', 0.10, '#f2f4ff'],
+  ['PROTAN', 'D65, no L cone', '#706d62', '#706d62', 0.00, '#f2f4ff']];
+const MV_ALL = [['D65', 0.00], ['D50', 1.13], ['A', 3.52], ['FL2', 3.68], ['FL11', 1.82]];
+
+// Terra Restitutio: schematic soil profile and six-stage succession (Soil Column data)
+const STRATA = [
+  ['debris', 0.00, [.56, .56, .58], 'DEBRIS AND ASH', 'A new layer from the genocide since October 2023: concrete dust, ash from burning, asbestos fibres from older roofs and camp shelters, metal fragments.'],
+  ['topsoil', 0.15, [.80, .48, .22], 'TOPSOIL', 'Arenosols and regosols of the coastal plain: where roots, fungi and most soil life work. Crater soils here carried raised copper, manganese and lead in post-2014 sampling.'],
+  ['subsoil', 0.45, [.92, .85, .66], 'CALCAREOUS SUBSOIL', 'Lime-rich and alkaline: many metals precipitate as carbonates and stay put, while RDX, which barely sorbs, keeps moving down with water.'],
+  ['hamra', 1.50, [.72, .30, .22], 'HAMRA', 'Red loam lenses slow water and hold fines. Buried, low-oxygen pockets are where white phosphorus fragments can survive for years.'],
+  ['kurkar', 3.00, [.86, .64, .30], 'KURKAR', 'Fractured Pleistocene sandstone, the stone of old Gaza’s walls. Fractures give contaminated water fast paths downward.'],
+  ['aquifer', 12.0, [.24, .50, .84], 'COASTAL AQUIFER', 'Gaza’s only aquifer. Before the genocide, 97% of the water pumped from it was already unfit to drink. Depth to water varies widely; shown schematically.']];
+const STAGES = [
+  ['YEAR 0', 'TESTIMONY', 'Testimony: soil as evidence', 'Before anything is moved, sample on a grid and keep chain of custody. The soil records what was done here; clean-up must not erase the record.', [1, 1, 1, 1, 1, 1, 1]],
+  ['0–1', 'CLEARANCE', 'Clearance: ordnance, debris, asbestos', 'Explosive-ordnance teams first. Debris is wetted and sorted, asbestos is sealed and sent to a lined cell, human remains are recovered with dignity. Deep buried fragments stay.', [.12, .1, .95, .9, .9, .95, .6]],
+  ['1–2', 'BIOCHAR', 'Biochar and compost', 'Biochar binds metals and sorbs TNT and RDX, and in sand it also holds water. It lowers what plants can take up; it does not remove the metal. Benefit is smaller in alkaline soils.', [.08, .06, .5, .9, .6, .75, .6]],
+  ['2–6', 'ROOTS', 'Roots: vetiver and native grasses', 'Deep roots take up and transform TNT. Most RDX that plants absorb ends up in their leaves, so every harvest is treated as contaminated waste, never as fodder or compost.', [.05, .05, .45, .86, .3, .45, .58]],
+  ['4–8', 'FUNGI', 'Fungi and microbes on what remains', 'White-rot fungi break down residual TNT, but only once levels are low: in lab soils P. chrysosporium stopped growing above about 20 ppm. That is why fungi come after roots and biochar.', [.04, .04, .42, .85, .1, .35, .55]],
+  ['8–15+', 'RETURN', 'Return: baladi seed, olive, za’atar', 'Perennials and tree crops return first; food crops only where tests pass. Testing never stops, and buried fragments mean no deep ploughing without ordnance clearance.', [0, .02, .38, .82, .05, .25, .5]]];
+const CONTAM = ['DEBRIS', 'ASBESTOS', 'METALS, AVAILABLE', 'METALS, TOTAL', 'TNT', 'RDX', 'WHITE PHOSPHORUS'];
+const soilY = d => -1.25 * Math.sqrt(d);   // depth compressed below the first metre
+
+const row = (a, b) => `<div class="r"><span>${a}</span><span>${b}</span></div>`;
+const LV = {
+  0: { color: '#b32f5d', bg: '#0b0b0d', ground: '#151517', groundR: 8, env: false, hemi: .25, key: [2, 4, 3, 1.2], shadow: 2,
+    views: { PAIR: [[0, 1.45, 3.1], [0, 1.3, 0]], CLOSE: [[.45, 1.4, 1.25], [0, 1.35, 0]], SIDE: [[2.6, 2.1, 1.9], [0, 1.2, 0]] }, dist: [.8, 9],
+    text: {
+      pair: { tag: 'THE PAIR', at: [0, 1.82, .04], pages: [
+        'Two paint mixtures, computed to match exactly in daylight: ΔE00 = 0.00. Both read as a moderate red.',
+        'They match because the eye turns a whole spectrum into three cone signals. Two different spectra can give the same three numbers. That pair is a metamer.'] },
+      light: { tag: 'THE LIGHT', at: [.55, 2.25, .45], pages: [
+        'Change the light and the pair separates: ΔE00 = 3.52 under tungsten, 3.68 under cool-white fluorescent.',
+        'Around ΔE00 = 1, a difference starts to show when the two sit side by side. The new light weights the wavelengths differently, so the two spectra stop giving the same signals.'] },
+      eye: { tag: 'THE EYE', at: [0, .62, .44], pages: [
+        'Then I changed the eye instead. Shifting the red-sensitive cone by 5 nm, about what one amino-acid change (Ser180Ala) does, moved the match only to ΔE00 = 0.10.',
+        'The light mattered more than thirty times as much as the eye. A protan viewer, without that cone, still sees a perfect match.',
+        'A modelled fourth cone type would see a 4.65% contrast between the two samples.'] } },
+    controls: { label: 'LIGHT AND EYE', items: MV.map(m => [m[0], m[4].toFixed(2)]), pick(E, i) { const m = MV[i];
+      E.o.a.color.copy(srgb(m[2])); E.o.b.color.copy(srgb(m[3])); E.o.lamp.color.copy(srgb(m[5])); E.o.pl.color.copy(srgb(m[5]));
+      E.readout(`<div class="t">MATCH</div>${row('LIGHT, EYE', m[1])}${row('ΔE00', m[4].toFixed(2))}${row('SEEN SIDE BY SIDE', m[4] >= 1 ? 'YES' : 'NO')}
+        <div class="t" style="font-size:15px;margin-top:8px">ΔE00 BY LIGHT</div>` + MV_ALL.map(([k, v]) => row(k, `<b class="bar" style="width:${Math.round(v * 22)}px"></b> ${v.toFixed(2)}`)).join('') +
+        `<div class="note">Colours computed from the two spectra. Dashed line in the study: ΔE00 = 1.</div>`); } },
+    build(g, E, done) {
+      const plinth = new THREE.Mesh(new THREE.BoxGeometry(1.5, .85, .8), new THREE.MeshStandardMaterial({ color: 0x1e1e21, roughness: .8 })); plinth.position.y = .425;
+      const stand = new THREE.Mesh(new THREE.BoxGeometry(1.26, .86, .03), new THREE.MeshStandardMaterial({ color: 0x0c0c0d, roughness: .6 })); stand.position.set(0, 1.35, -.02);
+      const card = x => { const m = new THREE.MeshBasicMaterial({ toneMapped: false }), c = new THREE.Mesh(new THREE.PlaneGeometry(.598, .8), m); c.position.set(x, 1.35, .0); g.add(c); return m; };
+      const a = card(-.3), b = card(.3);
+      const lamp = new THREE.MeshBasicMaterial({ toneMapped: false }), bar = new THREE.Mesh(new THREE.BoxGeometry(1.4, .035, .07), lamp); bar.position.set(0, 2.25, .45);
+      const pl = new THREE.PointLight(0xffffff, 1.4, 6); pl.position.set(0, 2.1, .6);
+      for (const [x, n] of [[-.3, '1'], [.3, '2']]) { const s = textSprite(n, .07); s.position.set(x - .01, .88, .41); g.add(s); }
+      plinth.castShadow = plinth.receiveShadow = true; g.add(plinth, stand, bar, pl); E.o = { a, b, lamp, pl }; done(); } },
+
+  1: { color: '#7a80a8', bg: '#d8d2c8', ground: '#d2cbc0', groundR: 12, hemi: .5, key: [1.5, 3, 2, 2.2], shadow: .8,
+    views: { FRONT: [[.3, .5, 1.0], [0, .25, 0]], SIDE: [[-1.05, .45, .35], [0, .25, 0]], STAGE: [[.1, .55, .38], [.03, .05, 0]] }, dist: [.25, 3],
+    text: {
+      head: { node: /Head housing/, dy: .09, tag: 'THE HEAD', pages: [
+        'The head holds a pico projector, an Intel RealSense D435 depth camera and a Leap Motion Controller 2 hand tracker.',
+        'The camera reads what sits on the stage, and the projector draws information back onto it. Gestures in the air turn the pages.'] },
+      stage: { node: /Stage plate/, dy: .04, dx: .12, tag: 'THE STAGE', pages: [
+        'Three demonstrations sit on the stage: a sealed ferrofluid cell over an electromagnet, a Peltier plate under thermochromic film, and a 365 nm UV LED ring.',
+        'Each makes a hidden property visible: magnetism, heat, and fluorescence under ultraviolet light.'] },
+      buttons: { node: /Hold button 2/, dy: .03, tag: 'CONTROLS', pages: [
+        'Three hold buttons and two switch jacks do everything the gestures do.',
+        'The instrument is designed around five accessibility profiles, so gestures are never the only way in.'] },
+      base: { node: /Base \(terrazzo\)/, dy: .02, dx: .2, tag: 'THE BASE', pages: [
+        'The base is cast terrazzo made with recycled concrete aggregate, the material Rubble to Relief proposes at the scale of a neighbourhood.'] } },
+    controls: { label: 'VIEW', items: [['MODEL', 'ASSEMBLED'], ['MODEL', 'EXPLODED']], pick(E, i) { E.o.to = i; E.o.s = performance.now(); } },
+    build(g, E, done) { Promise.all([loadGLB('lens.glb'), loadGLB('lens_exploded.glb')]).then(([a, b]) => { if (!E.live()) return;
+      const root = a.scene.clone(true); g.add(root); const parts = [];
+      meshes(root).forEach(m => { const n = m.material.name;
+        if (/Projection/.test(n)) { m.material = m.material.clone(); m.material.emissive = m.material.color.clone(); m.material.emissiveIntensity = .8; m.castShadow = false; }
+        if (/UV ring/.test(n)) { m.material = m.material.clone(); m.material.emissive = new THREE.Color(0x6a4cff); m.material.emissiveIntensity = 1.2; } });
+      root.traverse(o => { if (!o.name || o === root) return; const t = b.scene.getObjectByName(o.name); if (t && o.parent === root) parts.push([o, o.position.clone(), t.position.clone()]); });
+      E.o = { parts, to: 0, s: 0, k: 0 };
+      E.tick = now => { const o = E.o, d = Math.min(1, (now - o.s) / 1200); const goal = o.to; if (Math.abs(o.k - goal) < 1e-3) return;
+        o.k = S.reduce ? goal : o.k + (goal - o.k) * Math.min(1, d * .12 + .04); for (const [m, p0, p1] of parts) m.position.lerpVectors(p0, p1, o.k); };
+      E.readout(`<div class="t">LENS</div>${row('SIZE', '520 × 340 × 450 mm')}${row('SENSING', 'DEPTH, HANDS')}${row('LIGHT', 'PROJECTOR, 365 nm UV')}${row('PARTS', parts.length)}<div class="note">Concept design. Not yet built or tested with users.</div>`);
+      done(); }).catch(E.fail); } },
+
+  2: { color: '#9e7c5a', bg: '#e2dcd2', ground: '#dbd4c9', groundR: 14, hemi: .5, key: [2, 4, 2.5, 2.4], shadow: 2,
+    views: { CHAIR: [[1.35, 1.05, 1.75], [0, .45, 0]], SIDE: [[2.2, .7, 0], [0, .45, 0]], PILLOWS: [[1.4, 1.05, 1.15], [1.4, .05, 0]] }, dist: [.4, 7],
+    text: {
+      frame: { node: /Bone frame R, rear/, dy: -.1, dx: .05, tag: 'BONE FRAME', pages: [
+        'The frame branches like bone: thick at the feet and forks, 60 to 84 mm, and slim where it meets the shell, 30 mm. Laminated ash, oiled.',
+        'Each branch follows a load path from one of four support zones, seat edge, sit bones, lumbar and upper back, down to the floor.',
+        'The approach follows Joris Laarman’s Bone Chair, which grew its form from an algorithm that adds material where stress is, as bone does.'] },
+      lattice: { node: /Seat and back/, dy: .12, tag: 'LATTICE SHELL', pages: [
+        'Seat and back are one 3D-printed TPU lattice of 422 Voronoi cells. Smaller cells are firmer, so the cells shrink where the body presses most.',
+        'Seat height 460 mm. Seat depth 420 mm, tilted back 7°. 100° between seat and back, with a 24 mm lumbar crown at 190 mm.'] },
+      vertebra: { node: /Vertebra/, dy: .1, tag: 'VERTEBRA', pages: [
+        'A cervical pillow in seven segments of viscoelastic foam. Soft grooves between the segments let it follow the curve of the neck.'] },
+      meniscus: { node: /Meniscus lattice/, dy: .1, tag: 'MENISCUS', pages: [
+        'A knee wedge: a charcoal Talalay latex core inside a TPU lattice cover. The cover uses the chair’s cell logic, denser where the knee bears.'] },
+      carpal: { node: /Carpal Arch: wrist/, dy: .08, tag: 'CARPAL ARCH', pages: [
+        'A wrist ramp in dual-density foam, firm below and soft on top, under a spacer-mesh cover.'] } },
+    controls: { label: 'SHOW', items: [['SHOW', 'BOTH'], ['SHOW', 'FRAME'], ['SHOW', 'LATTICE']], pick(E, i) { if (!E.o) return;
+      E.o.frame.forEach(m => m.visible = i !== 2); E.o.shell.forEach(m => m.visible = i !== 1); } },
+    build(g, E, done) { loadGLB('furniture.glb').then(a => { if (!E.live()) return;
+      const root = a.scene.clone(true); g.add(root); const frame = [], shell = [];
+      root.children.slice().forEach(o => { const n = o.name.replace(/_/g, ' ');
+        if (/Carpal|Meniscus|Vertebra/.test(n)) o.position.x += 1.4;
+        meshes(o).forEach(m => (/Bone frame|cross member/.test(n) ? frame : /Seat and back/.test(n) ? shell : []).push(m)); });
+      const ash = frame.length && frame[0].material.clone(); if (ash) { ash.color.copy(srgb('#c9a77a')); ash.roughness = .55; frame.forEach(m => m.material = ash); }
+      E.o = { frame, shell };
+      E.readout(`<div class="t">CHAIR</div>${row('SIZE', '620 W × 680 D × 930 H mm')}${row('SEAT HEIGHT', '460 mm')}${row('LATTICE', '422 CELLS, TPU')}${row('FRAME', 'LAMINATED ASH')}<div class="note">Digital model. Pillows: Vertebra, Meniscus, Carpal Arch.</div>`);
+      done(); }).catch(E.fail); } },
+
+  4: { color: '#bf8741', bg: '#111113', ground: '#19191b', groundR: 10, hemi: .12, key: [1.5, 4, 1.5, .5], shadow: 1.2, envI: .25,
+    views: { TABLE: [[1.25, 1.65, 1.35], [0, .9, 0]], ABOVE: [[0, 2.05, .02], [0, .9, 0]], STREET: [[.28, .99, .26], [.02, .915, 0]] }, dist: [.12, 5],
+    text: {
+      table: { node: /Table top/, dy: .02, dx: .42, dz: .26, tag: 'THE TABLE', pages: [
+        'A projected reconstruction table for al-Daraj, around the Great Omari Mosque in Gaza City’s Old City.',
+        'The board covers 760 × 410 m at 1:1000. A projector above draws each state of the neighbourhood onto the same model.'] },
+      buildings: { node: /Standing buildings/, dy: .03, tag: 'BUILDINGS', pages: [
+        '811 standing buildings, cut from 3 mm MDF, one sheet per storey. Destroyed footprints are engraved into the base.',
+        'The damage is from Israel’s genocide in Gaza, mapped from the UNOSAT assessment of 11 October 2025.'] },
+      rebuild: { at: [-.25, .96, -.1], tag: 'REBUILDING', pages: [
+        'The rebuilt state uses the neighbourhood’s own concrete, crushed into recycled aggregate and pressed into earth blocks.',
+        'The hard materials problem is the interfacial transition zone: old mortar left on the aggregate makes a weak bond with new cement.',
+        'The plan keeps the courtyard-and-alley pattern people already live in. Return means their ways of building come back too.'] } },
+    controls: { label: 'STATE', items: [['PRE-GENOCIDE', 'BEFORE'], ['OCT 2025', 'NOW'], ['PROPOSED', 'REBUILT']], pick(E, i) { if (!E.o) return;
+      E.o.u.value = E.o.tex[i];
+      E.readout(`<div class="t">${['BEFORE', 'NOW', 'REBUILT'][i]}</div>${row('SCALE', '1:1000')}${row('AREA', '760 × 410 m')}${row('BUILDINGS', '811 STANDING')}<div class="note">${['Footprints before the genocide.', 'Damage: UNOSAT, 11 Oct 2025.', 'Proposed rebuilding from the neighbourhood’s own rubble.'][i]}</div>`); } },
+    build(g, E, done) { loadGLB('table.glb').then(a => { if (!E.live()) return;
+      const root = a.scene.clone(true); g.add(root);
+      const tl = new THREE.TextureLoader(), tex = ['before', 'now', 'rebuilt'].map(n => { const t = tl.load('media/proj_' + n + '.jpg'); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t; });
+      const u = { value: tex[0] };
+      // the projector: plan image laid over the 760 x 410 mm board from above
+      meshes(root).forEach(m => { if (!/Projection surface|Base top/.test(m.material.name)) return; const mt = m.material = m.material.clone();
+        mt.onBeforeCompile = sh => { sh.uniforms.tProj = u;
+          sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;').replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+          sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D tProj; varying vec3 vWP;')
+            .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nvec3 pj = texture2D(tProj, vec2((vWP.x + .38) / .76, 1.0 - (vWP.z + .205) / .41)).rgb; diffuseColor.rgb *= pj * 1.1; totalEmissiveRadiance += pj * .45;'); };
+        mt.customProgramCacheKey = () => 'proj'; });
+      const spot = new THREE.SpotLight(0xfff4e0, 3, 6, .5, .6); spot.position.set(0, 2.6, .6); spot.target.position.set(0, .9, 0); g.add(spot, spot.target);
+      E.o = { u, tex }; done(); }).catch(E.fail); } },
+
+  5: { color: '#7b8843', bg: '#1c1915', ground: '#000', groundR: 0, hemi: .45, key: [6, 9, 7, 2.2], shadow: 5,
+    views: { COLUMN: [[6.5, 1.2, 8], [0, -2.6, 0]], SURFACE: [[2.6, 1.5, 2.9], [0, 0, 0]], AQUIFER: [[3.4, -3.2, 5.2], [0, -4.8, 0]] }, dist: [1.5, 20],
+    text: Object.assign({ column: { at: [-1.2, .5, 1.2], tag: 'SOIL COLUMN', pages: [
+        'Terra Restitutio is a fifteen-year plan to repair soil poisoned by Israel’s genocide in Gaza, with plants, fungi and time. Pick a stage below.',
+        'This is a schematic profile for the Gaza coastal plain, assembled from the soil literature. It is not a borehole log of any one site, and depth is compressed below the first metre.'] } },
+      Object.fromEntries(STRATA.map(([id, top, , name, note], i) => [id, { at: [1.5, (soilY(top) + soilY(i < 5 ? STRATA[i + 1][1] : 24)) / 2, 1.5], tag: name, pages: [note] }]))),
+    controls: { label: 'STAGE', items: STAGES.map(s => [s[0], s[1]]), pick(E, i, user) { if (!E.o) return; const o = E.o, s = STAGES[i], m = s[4];
+      o.debris.scale.y = Math.max(.04, m[0]);
+      o.debris.position.y = soilY(.15) + (soilY(0) - soilY(.15)) * Math.max(.04, m[0]) / 2;
+      const top = soilY(.15) + (soilY(0) - soilY(.15)) * Math.max(.04, m[0]);
+      o.char.visible = i >= 2; o.grass.visible = i >= 3; o.fungi.visible = i >= 4; o.trees.visible = i >= 5;
+      for (const k of ['char', 'grass', 'fungi', 'trees']) o[k].position.y = top;
+      E.readout(`<div class="t">${s[1]} · ${s[0] === 'YEAR 0' ? s[0] : 'YEARS ' + s[0]}</div>` + CONTAM.map((c, j) => row(c, `<b class="bar" style="width:${Math.round(m[j] * 70)}px"></b>`)).join('') +
+        `<div class="note">Illustrative, relative to year 0: the direction and size of each effect in the cited studies, not site measurements.</div>`);
+      if (user) E.say(s[2].toUpperCase(), [s[3]]); } },
+    build(g, E, done) {
+      const W = 3, mat = c => new THREE.MeshStandardMaterial({ color: new THREE.Color(...c).convertSRGBToLinear(), roughness: .95 }), o = {};
+      STRATA.forEach(([id, top, col], i) => { const y0 = soilY(top), y1 = soilY(i < 5 ? STRATA[i + 1][1] : 24), m = new THREE.Mesh(new THREE.BoxGeometry(W, y0 - y1, W), mat(col));
+        m.position.y = (y0 + y1) / 2; m.castShadow = m.receiveShadow = true; g.add(m); if (id === 'debris') o.debris = m; });
+      for (const d of [0, 1, 3, 12, 24]) { const s = textSprite(d + ' m', .22); s.position.set(W / 2 + .12, soilY(d), W / 2); g.add(s);
+        const t = new THREE.Mesh(new THREE.BoxGeometry(.08, .012, .012), new THREE.MeshBasicMaterial({ color: 0xe8e2d6 })); t.position.set(W / 2 + .04, soilY(d), W / 2); g.add(t); }
+      o.char = new THREE.Mesh(new THREE.BoxGeometry(W, .03, W), mat([.16, .14, .12])); o.char.geometry.translate(0, .015, 0);
+      const rnd = (k => () => (k = (k * 16807) % 2147483647) / 2147483647)(7), scatter = (n, geo, m, sc) => { const im = new THREE.InstancedMesh(geo, m, n), q = new THREE.Object3D();
+        for (let i = 0; i < n; i++) { q.position.set((rnd() - .5) * (W - .1), 0, (rnd() - .5) * (W - .1)); q.rotation.y = rnd() * 6.3; q.scale.setScalar(sc * (.6 + rnd() * .8)); q.updateMatrix(); im.setMatrixAt(i, q.matrix); }
+        im.castShadow = true; return im; };
+      o.grass = scatter(420, new THREE.ConeGeometry(.012, .28, 4).translate(0, .14, 0), mat([.42, .52, .24]), 1);
+      o.fungi = scatter(60, new THREE.SphereGeometry(.025, 8, 6), mat([.93, .9, .84]), 1);
+      o.trees = new THREE.Group();
+      for (const [x, z] of [[-.9, -.8], [.7, -.6], [-.3, .8], [1, .9]]) { const tr = new THREE.Group(), tk = new THREE.Mesh(new THREE.CylinderGeometry(.04, .07, .7, 6), mat([.36, .29, .22]));
+        tk.position.y = .35; const cn = new THREE.Mesh(new THREE.IcosahedronGeometry(.38, 1), mat([.42, .48, .3])); cn.scale.y = .7; cn.position.y = .85; tk.castShadow = cn.castShadow = true; tr.add(tk, cn); tr.position.set(x, 0, z); o.trees.add(tr); }
+      g.add(o.char, o.grass, o.fungi, o.trees); E.o = o; done(); } } };
+
+const SE = {};
+function showEngine() {
+  if (SE.r) return SE;
+  const host = $('#show'), r = SE.r = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  r.setPixelRatio(Math.min(devicePixelRatio, 1.75)); r.outputEncoding = THREE.sRGBEncoding; r.toneMapping = THREE.ACESFilmicToneMapping;
+  r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; host.prepend(r.domElement);
+  const scene = SE.scene = new THREE.Scene(), cam = SE.cam = new THREE.PerspectiveCamera(35, 1, .01, 400);
+  SE.env = THREE.RoomEnvironment ? new THREE.PMREMGenerator(r).fromScene(new THREE.RoomEnvironment(), .04).texture : null;
+  const ctl = SE.ctl = new THREE.OrbitControls(cam, r.domElement); ctl.enableDamping = true; ctl.enablePan = false; ctl.maxPolarAngle = Math.PI * .495;
+  SE.hemi = new THREE.HemisphereLight(0xffffff, 0x55504a, .4); SE.key = new THREE.DirectionalLight(0xffffff, 2); SE.key.castShadow = true;
+  SE.key.shadow.mapSize.set(2048, 2048); SE.key.shadow.bias = -.0004; scene.add(SE.hemi, SE.key, SE.key.target);
+  SE.ground = new THREE.Mesh(new THREE.CircleGeometry(1, 72), new THREE.MeshStandardMaterial({ roughness: .95 })); SE.ground.rotation.x = -Math.PI / 2; SE.ground.receiveShadow = true; scene.add(SE.ground);
+  SE.tok = 0; SE.spots = []; SE.tick = null;
+  SE.readout = html => { $('#s-readout').innerHTML = html; };
+  SE.resize = () => { const w = host.clientWidth, h = host.clientHeight; if (!w) return; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  addEventListener('resize', SE.resize);
+  // speech bubbles, same behaviour as level 4
+  let open = null, page = 0, typer = null, pages = null;
+  const bub = $('#s-bubble');
+  SE.say = (tag, pg, k) => { open = k || '_'; pages = pg; page = 0; $('#s-b-tag').textContent = tag; bub.hidden = false; host.classList.add('talking'); showPage(); };
+  function showPage() { const full = pages[page]; $('#s-b-nav').textContent = `${page + 1}/${pages.length} ▼`; const el = $('#s-b-txt'); clearInterval(typer); el.setAttribute('aria-label', full);
+    if (!S.typing || S.reduce) { el.textContent = full; return; } let i = 0; el.textContent = ''; typer = setInterval(() => { i += 2; el.textContent = full.slice(0, i); if (i >= full.length) clearInterval(typer); }, 22); }
+  function advance() { const el = $('#s-b-txt'), full = pages[page]; if (el.textContent.length < full.length) { clearInterval(typer); el.textContent = full; return; }
+    if (page < pages.length - 1) { page++; showPage(); } else SE.close(); }
+  SE.close = () => { clearInterval(typer); open = null; bub.hidden = true; host.classList.remove('talking'); };
+  SE.isOpen = () => !!open; SE.advance = advance;
+  bub.onclick = e => { if (e.target.closest('#s-b-x')) return SE.close(); advance(); };
+  addEventListener('keydown', e => {
+    if (host.hidden) return;
+    if (e.key === 'Escape') { if (!document.querySelector('.sheet:not([hidden])') && open) SE.close(); else closeSheets(); return; }
+    if (document.querySelector('.sheet:not([hidden])')) return;
+    if (open && (e.key === 'Enter' || e.key === ' ') && !e.target.closest('button:not(#s-bubble *)')) { e.preventDefault(); advance(); return; }
+    if (e.key === 'm' || e.key === 'M') return openSheet('#sheet-menu');
+    orbitKey(e, cam, ctl);
+  });
+  const tmp = new THREE.Vector3(), box = new THREE.Box3(), ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  (function loop(now) {
+    requestAnimationFrame(loop);
+    if (host.hidden) return;
+    if (SE.fly) { const f = SE.fly, k = Math.min(1, (now - f.s) / 1300), e = ease(k); cam.position.lerpVectors(f.p0, f.P, e); ctl.target.lerpVectors(f.t0, f.T, e); if (k >= 1) SE.fly = null; }
+    if (SE.tick) SE.tick(now);
+    ctl.update(); r.render(scene, cam);
+    const w = host.clientWidth, h = host.clientHeight;
+    for (const s of SE.spots) {
+      if (s.node) { box.setFromObject(s.node); box.getCenter(s.v); s.v.y = box.max.y + (s.t.dy || 0); s.v.x += s.t.dx || 0; s.v.z += s.t.dz || 0; }
+      tmp.copy(s.v).project(cam); const vis = tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05 && (!s.node || s.node.visible);
+      s.el.style.display = s.lb.style.display = vis ? '' : 'none';
+      if (vis) { const X = ((tmp.x + 1) / 2 * w) + 'px', Y = ((1 - tmp.y) / 2 * h) + 'px'; s.el.style.left = s.lb.style.left = X; s.el.style.top = s.lb.style.top = Y; }
+    }
+    if (open && open !== '_') { const s = SE.spots.find(x => x.k === open); if (s) { tmp.copy(s.v).project(cam); const b = bub.getBoundingClientRect();
+      bub.style.setProperty('--tx', Math.max(90, Math.min(b.width - 120, (tmp.x + 1) / 2 * w - b.left)) + 'px'); } }
+  })(performance.now());
+  return SE;
+}
+function orbitKey(e, cam, ctl) {
+  const R = .05, off = cam.position.clone().sub(ctl.target), sph = new THREE.Spherical().setFromVector3(off);
+  if (e.key === 'ArrowLeft') sph.theta += R; else if (e.key === 'ArrowRight') sph.theta -= R; else if (e.key === 'ArrowUp') sph.phi = Math.max(.1, sph.phi - R); else if (e.key === 'ArrowDown') sph.phi = Math.min(Math.PI * .495, sph.phi + R);
+  else if (e.key === 'w' || e.key === 'W') sph.radius = Math.max(ctl.minDistance, sph.radius * .92); else if (e.key === 's' || e.key === 'S') sph.radius = Math.min(ctl.maxDistance, sph.radius * 1.08); else return;
+  e.preventDefault(); cam.position.copy(ctl.target).add(new THREE.Vector3().setFromSpherical(sph));
+}
+function showLevel(i) {
+  const E = showEngine(), C = LV[i], host = $('#show'), tok = ++E.tok;
+  E.close(); E.tick = null; E.o = null; E.fly = null;
+  host.style.setProperty('--level', C.color); host.setAttribute('aria-label', `Level ${i + 1}, ${LEVELS[i][1]}`);
+  $('#s-n').textContent = i + 1; $('#s-nm').textContent = `${LEVELS[i][0]} · ${LEVELS[i][1]}`.toUpperCase();
+  if (E.group) E.scene.remove(E.group); E.group = new THREE.Group(); E.scene.add(E.group);
+  E.scene.background = srgb(C.bg); E.scene.fog = new THREE.Fog(srgb(C.bg), C.dist[1] * 1.5, C.dist[1] * 4);
+  E.ground.material.color.copy(srgb(C.ground)); E.ground.visible = C.groundR > 0; E.ground.scale.setScalar(C.groundR || 1);
+  E.scene.environment = C.env === false ? null : E.env; E.hemi.intensity = C.hemi;
+  E.scene.traverse(o => { if (o.isMesh && o.material && 'envMapIntensity' in o.material) o.material.envMapIntensity = C.envI || 1; });
+  const [kx, ky, kz, ki] = C.key; E.key.position.set(kx, ky, kz); E.key.intensity = ki; Object.assign(E.key.shadow.camera, { left: -C.shadow, right: C.shadow, top: C.shadow, bottom: -C.shadow, near: .1, far: 40 }); E.key.shadow.camera.updateProjectionMatrix();
+  E.r.toneMappingExposure = 1;
+  E.ctl.minDistance = C.dist[0];
+  // narrow screens: step back so the whole object fits
+  const fit = (p, t) => { const k = innerWidth < innerHeight ? 1.9 : 1; return [new THREE.Vector3(...p).sub(new THREE.Vector3(...t)).multiplyScalar(k).add(new THREE.Vector3(...t)), new THREE.Vector3(...t)]; };
+  const names = Object.keys(C.views), [p0, t0] = fit(...C.views[names[0]]); E.cam.position.copy(p0); E.ctl.target.copy(t0); E.ctl.maxDistance = C.dist[1] * (innerWidth < innerHeight ? 1.9 : 1);
+  $('#s-views').innerHTML = names.map((k, j) => `<button type="button" aria-pressed="${j === 0}" data-view="${k}">${k}</button>`).join('');
+  $('#s-views').onclick = e => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('#s-views button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const [P, T] = fit(...C.views[b.dataset.view]);
+    if (S.reduce) { E.cam.position.copy(P); E.ctl.target.copy(T); } else E.fly = { p0: E.cam.position.clone(), t0: E.ctl.target.clone(), P, T, s: performance.now() }; };
+  const ctl = C.controls; $('#s-ctl-h').textContent = ctl.label;
+  $('#s-ctl').innerHTML = ctl.items.map(([b, s], j) => `<button type="button" aria-pressed="${j === 0}" data-i="${j}"><b>${b}</b><span>${s}</span></button>`).join('');
+  $('#s-ctl').onclick = e => { const b = e.target.closest('button'); if (!b || !E.o) return; document.querySelectorAll('#s-ctl button').forEach(x => x.setAttribute('aria-pressed', x === b)); ctl.pick(E, +b.dataset.i, true); };
+  E.readout(''); $('#s-spots').innerHTML = ''; E.spots = [];
+  const ld = $('#s-loading'); ld.hidden = false; ld.textContent = 'LOADING…';
+  E.live = () => tok === E.tok;
+  E.fail = () => { if (E.live()) ld.textContent = 'THE MODEL DID NOT LOAD. CHECK YOUR CONNECTION AND RELOAD.'; };
+  C.build(E.group, E, () => { if (!E.live()) return; ld.hidden = true;
+    E.spots = Object.entries(C.text).map(([k, t]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'spot'; b.setAttribute('aria-label', 'Open: ' + t.tag);
+      b.onclick = () => E.say(t.tag, t.pages, k); $('#s-spots').appendChild(b); const lb = document.createElement('div'); lb.className = 'spot-label worn'; lb.textContent = t.tag; $('#s-spots').appendChild(lb);
+      return { k, t, el: b, lb, node: t.node ? byName(E.group, t.node) : null, v: new THREE.Vector3(...(t.at || [0, 0, 0])) }; });
+    E.group.traverse(o => { if (o.isMesh && o.material && 'envMapIntensity' in o.material) o.material.envMapIntensity = C.envI || 1; });
+    ctl.pick(E, 0, false); });
+  host.hidden = false; E.resize();
+}
+let here = 3;
+function goLevel(i) {
+  closeSheets(); here = i;
+  if (i === 3) { $('#show').hidden = true; if (SE.close) SE.close(); levelInit(); $('#level').hidden = false; L.resize(); }
+  else { $('#level').hidden = true; showLevel(i); }
+  try { history.replaceState(null, '', '#level-' + (i + 1)); } catch (e) {}
+  drawLevels();
+}
+function drawLevels() {
+  $('#levels').innerHTML = LEVELS.map(([s, n], i) => `<button type="button" class="lvl${i === here ? ' here' : ''}" data-l="${i}"><span>${i + 1} · ${s}</span><b>${n}</b><em>${i === here ? 'YOU ARE HERE' : 'PLAY'}</em></button>`).join('');
+}
+$('#levels').onclick = e => { const b = e.target.closest('[data-l]'); if (b) goLevel(+b.dataset.l); };
+document.querySelectorAll('.js-next').forEach(b => b.onclick = () => goLevel((here + 1) % 6));
+document.querySelectorAll('.js-menu').forEach(b => b.onclick = () => openSheet('#sheet-menu'));
+document.querySelectorAll('.js-set').forEach(b => b.onclick = () => openSheet('#sheet-settings'));
+drawLevels();
+{ const lv = { 0: 'METAMERIC VOID', 1: 'MATERIAL LENS', 2: 'BIOMIMETIC FURNITURE', 4: 'RUBBLE TO RELIEF', 5: 'TERRA RESTITUTIO' };
+  $('#text-version').innerHTML += Object.entries(lv).map(([i, n]) => `<h3>LEVEL ${+i + 1} · ${LEVELS[i][0].toUpperCase()} · ${n}</h3>` + Object.values(LV[i].text).map(t => `<h3>${t.tag}</h3>` + t.pages.map(p => `<p>${p}</p>`).join('')).join('')).join('')
+    + '<h3>TERRA RESTITUTIO · STAGES</h3>' + STAGES.map(s => `<p><b>${s[2]}</b> (${s[0] === 'YEAR 0' ? 'year 0' : 'years ' + s[0]}). ${s[3]}</p>`).join(''); }
+
+const hl = /^#level-([1-6])$/.exec(location.hash); if (hl) start(+hl[1] - 1);
 </script>
 
 </body></html>
