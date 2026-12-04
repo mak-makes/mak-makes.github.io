@@ -260,7 +260,7 @@ button.lvl:hover b,button.lvl:focus-visible b{color:var(--sodium)}
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/objects/Sky.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/objects/Reflector.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
-<script>/* Title-screen alley: a real-time scene drawn at low resolution and posterised, so it reads as a game background,
+<script>/* Title-screen alley: a real-time scene drawn at low resolution and posterized, so it reads as a game background,
    framed like the rainy-alley reference (one-point view down a narrow wet lane, shop light on the left,
    pole and wires on the right, shutter in the right foreground, headlights in the haze at the far end).
    Fixed camera; every moving part is periodic or recycled, so the loop never visibly restarts. */
@@ -345,7 +345,7 @@ window.Alley = function (canvas, opt) {
   }
 
   // ---------- ground: a low-res mirror under the asphalt, showing through the puddles ----------
-  const W0 = 5.6, X0 = -0.4;          // lane width and centre
+  const W0 = 5.6, X0 = -0.4;          // lane width and center
   if (T.Reflector) {
     const mir = new T.Reflector(new T.PlaneGeometry(W0 + 1, 70), { textureWidth: 256, textureHeight: 256, color: 0x6a7378, clipBias: .003 });
     mir.rotation.x = -Math.PI / 2; mir.position.set(X0, -0.001, -30); scene.add(mir);
@@ -476,8 +476,8 @@ window.Alley = function (canvas, opt) {
         // grade: cool the shadows, keep the sodium and neon hot
         float l=dot(c,vec3(.299,.587,.114)); c=pow(c,vec3(.85)); c=mix(vec3(.035,.085,.095)+c*1.05,c*1.12,smoothstep(.15,.6,l));
         // posterise to a small palette with ordered dither
-        // map to a fixed 28-colour palette; dither only between the two nearest colours, and only where the
-        // colour sits between them (fog, glow falloff), so flat walls stay flat
+        // map to a fixed 28-color palette; dither only between the two nearest colors, and only where the
+        // color sits between them (fog, glow falloff), so flat walls stay flat
         vec3 P[28]; P[0]=vec3(0.0275,0.0510,0.0627);P[1]=vec3(0.0471,0.0902,0.1098);P[2]=vec3(0.0706,0.1333,0.1608);P[3]=vec3(0.1020,0.1843,0.2157);P[4]=vec3(0.1373,0.2471,0.2824);P[5]=vec3(0.1843,0.3216,0.3529);P[6]=vec3(0.2510,0.4039,0.4235);P[7]=vec3(0.3529,0.5176,0.5137);P[8]=vec3(0.5255,0.6667,0.6471);P[9]=vec3(0.7373,0.8392,0.8118);P[10]=vec3(0.1098,0.0824,0.0706);P[11]=vec3(0.2000,0.1412,0.1059);P[12]=vec3(0.3333,0.2157,0.1412);P[13]=vec3(0.5059,0.3176,0.1765);P[14]=vec3(0.6902,0.4510,0.2196);P[15]=vec3(0.8706,0.6235,0.2941);P[16]=vec3(0.9647,0.7725,0.4314);P[17]=vec3(0.9922,0.9059,0.6588);P[18]=vec3(0.2275,0.2196,0.2078);P[19]=vec3(0.3569,0.3373,0.3137);P[20]=vec3(0.5412,0.5098,0.4745);P[21]=vec3(0.7686,0.7333,0.6824);P[22]=vec3(0.8118,0.8510,0.2902);P[23]=vec3(0.9333,0.9490,0.5490);P[24]=vec3(0.4902,0.1098,0.2392);P[25]=vec3(0.8235,0.2000,0.3725);P[26]=vec3(1.0000,0.5412,0.6627);P[27]=vec3(1.0000,0.9804,0.9412);
         float d1=1e9, d2=1e9; vec3 c1=c, c2=c;
         for(int k=0;k<28;k++){ vec3 q=c-P[k]; q*=vec3(.9,1.2,.7); float dd=dot(q,q); if(dd<d1){d2=d1;c2=c1;d1=dd;c1=P[k];} else if(dd<d2){d2=dd;c2=P[k];} }
@@ -557,16 +557,16 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = fal
 const TEXT = {
   qibla: { tag: 'QIBLA WALL', at: [3.6, 4.6, 17.4], pages: [
     'This wall faces Mecca, 111° from north. Its glass is a stack of thirteen layers, titanium dioxide and silica in turn.',
-    'Each layer is a quarter of a wavelength thick. Light reflecting off one layer meets light from the next, and some colours cancel out.',
-    'So the colour depends on the angle the light arrives at. Change the prayer time below and watch it move.'] },
+    'Each layer is a quarter of a wavelength thick. Light reflecting off one layer meets light from the next, and some colors cancel out.',
+    'So the color depends on the angle the light arrives at. Change the prayer time below and watch it move.'] },
   allah: { tag: 'ALLAH', at: [0, 9.6, 17.0], pages: [
-    'The name of God, in dichroic glass held in lead. The letters use a second stack, tuned to 480 nm, so they shift colour against the 640 nm ground around them.'] },
+    'The name of God, in dichroic glass held in lead. The letters use a second stack, tuned to 480 nm, so they shift color against the 640 nm ground around them.'] },
   drum: { tag: 'DRUM WINDOWS', at: [0, 15.2, 0], pages: [
     'Sixteen windows ring the dome, cut through 45 cm of red Aswan granite.',
-    'At each prayer the sun reaches a different window at a different angle. The readout below calculates the colour that comes through.'] },
+    'At each prayer the sun reaches a different window at a different angle. The readout below calculates the color that comes through.'] },
   minaret: { tag: 'MINARET', at: [10, 14, -20.5], pages: [
     'The minaret is also a chimney. Warm air rises up a 1.7 m flue and leaves through the louvres at the top.',
-    'A first estimate gives 3 to 5 cubic metres of air a second, about one air change an hour for the hall. A real claim needs a fluid simulation.',
+    'A first estimate gives 3 to 5 cubic meters of air a second, about one air change an hour for the hall. A real claim needs a fluid simulation.',
     'Its lattice skin takes cues from termite mounds, as inspiration only. Turner and Soar (2008) showed mounds do not work as simple chimneys.'] },
   site: { tag: 'GHARB SOHEIL', at: [-14, 2, -6], pages: [
     'The west bank of the Nile at Aswan, in a Nubian village. The walls are red Aswan granite, the stone of the ancient quarries a few kilometres south.'] },
@@ -722,7 +722,7 @@ function levelInit() {
     scene.add(g.scene); $('#loading').remove();
     // the Allah panel, from the calligraphy masks, at its place in the qibla wall (5 m x 3.73 m)
     new THREE.TextureLoader().load('media/allah_panel.png', tx => { tx.encoding = THREE.sRGBEncoding; tx.anisotropy = 8;
-      // the mask is white letter glass and dark lead; the letters take their colour from the 480 nm stack, like the ground takes the 640 nm one
+      // the mask is white letter glass and dark lead; the letters take their color from the 480 nm stack, like the ground takes the 640 nm one
       const pm = panelMat = new THREE.MeshStandardMaterial({ map: tx, transparent: true, emissive: 0xffffff, emissiveMap: tx, emissiveIntensity: .2, roughness: .1, opacity: .8, side: THREE.DoubleSide, depthWrite: false });
       const p = new THREE.Mesh(new THREE.PlaneGeometry(5, 3.73), pm); p.position.set(0, 7.3, 17.55); p.rotation.y = Math.PI; p.renderOrder = 2; scene.add(p);
       // the panel's own dichroic glass behind the letters (an oval, like the opening cut for it)
@@ -781,7 +781,7 @@ function levelInit() {
     const bw = s.alt > -1.0 ? bestWindow(Math.max(0, s.alt), s.az) : null;
     let html = `<div class="t">GLASS</div><div class="r"><span>SUN HEIGHT</span><span>${s.alt.toFixed(1)}°</span></div><div class="r"><span>SUN BEARING</span><span>${Math.round(s.az)}°</span></div>`;
     if (bw) { const g = glass(bw.th, s.alt); L.glassNow = g; tintGlass();
-      html += `<div class="r"><span>DRUM WINDOW</span><span>${Math.round(bw.w)}°</span></div><div class="r"><span>HIT AT</span><span>${Math.round(bw.th)}°</span></div><div class="r"><span><b class="sw" style="background:${css(g.T)}"></b>INSIDE</span><span><b class="sw" style="background:${css(g.R)}"></b>OUTSIDE</span></div><div class="note">Colours from the 13-layer stack at this angle.</div>`; }
+      html += `<div class="r"><span>DRUM WINDOW</span><span>${Math.round(bw.w)}°</span></div><div class="r"><span>HIT AT</span><span>${Math.round(bw.th)}°</span></div><div class="r"><span><b class="sw" style="background:${css(g.T)}"></b>INSIDE</span><span><b class="sw" style="background:${css(g.R)}"></b>OUTSIDE</span></div><div class="note">Colors from the 13-layer stack at this angle.</div>`; }
     else { L.glassNow = null; tintGlass(); html += `<div class="r"><span>TWILIGHT</span><span>NO SUN</span></div><div class="note">No direct sun on the glass.</div>`; }
     $('#readout').innerHTML = html;
   }
@@ -854,7 +854,7 @@ const MV_ALL = [['D65', 0.00], ['D50', 1.13], ['A', 3.52], ['FL2', 3.68], ['FL11
 
 // Terra Restitutio: schematic soil profile and six-stage succession (Soil Column data)
 const STRATA = [
-  ['debris', 0.00, [.56, .56, .58], 'DEBRIS AND ASH', 'A new layer from the genocide since October 2023: concrete dust, ash from burning, asbestos fibres from older roofs and camp shelters, metal fragments.'],
+  ['debris', 0.00, [.56, .56, .58], 'DEBRIS AND ASH', 'A new layer from the genocide since October 2023: concrete dust, ash from burning, asbestos fibers from older roofs and camp shelters, metal fragments.'],
   ['topsoil', 0.15, [.80, .48, .22], 'TOPSOIL', 'Arenosols and regosols of the coastal plain: where roots, fungi and most soil life work. Crater soils here carried raised copper, manganese and lead in post-2014 sampling.'],
   ['subsoil', 0.45, [.92, .85, .66], 'CALCAREOUS SUBSOIL', 'Lime-rich and alkaline: many metals precipitate as carbonates and stay put, while RDX, which barely sorbs, keeps moving down with water.'],
   ['hamra', 1.50, [.72, .30, .22], 'HAMRA', 'Red loam lenses slow water and hold fines. Buried, low-oxygen pockets are where white phosphorus fragments can survive for years.'],
@@ -868,7 +868,7 @@ const STAGES = [
   ['4–8', 'FUNGI', 'Fungi and microbes on what remains', 'White-rot fungi break down residual TNT, but only once levels are low: in lab soils P. chrysosporium stopped growing above about 20 ppm. That is why fungi come after roots and biochar.', [.04, .04, .42, .85, .1, .35, .55]],
   ['8–15+', 'RETURN', 'Return: baladi seed, olive, za’atar', 'Perennials and tree crops return first; food crops only where tests pass. Testing never stops, and buried fragments mean no deep ploughing without ordnance clearance.', [0, .02, .38, .82, .05, .25, .5]]];
 const CONTAM = ['DEBRIS', 'ASBESTOS', 'METALS, AVAILABLE', 'METALS, TOTAL', 'TNT', 'RDX', 'WHITE PHOSPHORUS'];
-const soilY = d => -1.25 * Math.sqrt(d);   // depth compressed below the first metre
+const soilY = d => -1.25 * Math.sqrt(d);   // depth compressed below the first meter
 
 const seeded = k => () => (k = (k * 16807) % 2147483647) / 2147483647;
 function flow(n, color, size) {   // particles that a level moves along its own paths each frame
@@ -884,7 +884,7 @@ const LV = {
     text: {
       void: { tag: 'THE VOID', at: [-.62, 1.0, .41], pages: [
         'Metameric Void is the gap between what is there and what an eye can tell apart. Two surfaces can reflect different light and still look identical, because every eye squeezes a spectrum into a few cone signals.',
-        'Every species squeezes it differently. A pair that is a perfect match for us can be obvious to a bird or a bee, and the reverse. The void is the colour difference that exists for one eye and not another.',
+        'Every species squeezes it differently. A pair that is a perfect match for us can be obvious to a bird or a bee, and the reverse. The void is the color difference that exists for one eye and not another.',
         'This level is the first step of that question, measured: two paints, five lights, and one human eye changed by a single gene.'] },
       pair: { tag: 'THE PAIR', at: [0, 1.82, .04], pages: [
         'Two paint mixtures, computed to match exactly in daylight: ΔE00 = 0.00. Both read as a moderate red.',
@@ -895,12 +895,12 @@ const LV = {
       eye: { tag: 'THE EYE', at: [.3, .8, .41], pages: [
         'Then I changed the eye instead. Shifting the red-sensitive cone by 5 nm, about what one amino-acid change (Ser180Ala) does, moved the match only to ΔE00 = 0.10.',
         'The light mattered more than thirty times as much as the eye. A protan viewer, without that cone, still sees a perfect match.',
-        'A modelled fourth cone type would see a 4.65% contrast between the two samples.'] } },
+        'A modeled fourth cone type would see a 4.65% contrast between the two samples.'] } },
     controls: { label: 'LIGHT AND EYE', items: MV.map(m => [m[0], m[4].toFixed(2)]), pick(E, i) { const m = MV[i];
       E.o.a.color.copy(srgb(m[2])); E.o.b.color.copy(srgb(m[3])); E.o.lamp.color.copy(srgb(m[5])); E.o.pl.color.copy(srgb(m[5]));
       E.readout(`<div class="t">MATCH</div>${row('LIGHT, EYE', m[1])}${row('ΔE00', m[4].toFixed(2))}${row('SEEN SIDE BY SIDE', m[4] >= 1 ? 'YES' : 'NO')}
         <div class="t" style="font-size:15px;margin-top:8px">ΔE00 BY LIGHT</div>` + MV_ALL.map(([k, v]) => row(k, `<b class="bar" style="width:${Math.round(v * 22)}px"></b> ${v.toFixed(2)}`)).join('') +
-        `<div class="note">Colours computed from the two spectra. Dashed line in the study: ΔE00 = 1.</div>`); } },
+        `<div class="note">Colors computed from the two spectra. Dashed line in the study: ΔE00 = 1.</div>`); } },
     build(g, E, done) {
       const plinth = new THREE.Mesh(new THREE.BoxGeometry(1.5, .85, .8), new THREE.MeshStandardMaterial({ color: 0x1e1e21, roughness: .8 })); plinth.position.y = .425;
       const stand = new THREE.Mesh(new THREE.BoxGeometry(1.26, .86, .03), new THREE.MeshStandardMaterial({ color: 0x0c0c0d, roughness: .6 })); stand.position.set(0, 1.35, -.02);
@@ -924,7 +924,7 @@ const LV = {
         'Three hold buttons and two switch jacks do everything the gestures do.',
         'The instrument is designed around five accessibility profiles, so gestures are never the only way in.'] },
       base: { node: /Base \(terrazzo\)/, dy: .02, dx: .2, tag: 'THE BASE', pages: [
-        'The base is cast terrazzo made with recycled concrete aggregate, the material Rubble to Relief proposes at the scale of a neighbourhood.'] } },
+        'The base is cast terrazzo made with recycled concrete aggregate, the material Rubble to Relief proposes at the scale of a neighborhood.'] } },
     controls: { label: 'DEMO', items: [['1', 'PLACE'], ['2', 'SCAN'], ['3', 'READ'], ['4', 'PARTS']], pick(E, i) { const o = E.o; if (!o) return;
       o.to = i === 3 ? 1 : 0; o.s = performance.now(); o.step = i; o.scan.visible = i === 1; o.beam.visible = o.read.visible = i === 2;
       const T = [['PLACE', 'A piece of concrete rubble goes on the stage. There is nothing to set up: the instrument waits for something to read.'],
@@ -1010,7 +1010,7 @@ const LV = {
     text: {
       table: { node: /Table top/, dy: .02, dx: .42, dz: .26, tag: 'THE TABLE', pages: [
         'A projected reconstruction table for al-Daraj, around the Great Omari Mosque in Gaza City’s Old City.',
-        'The board covers 760 × 410 m at 1:1000. A projector above draws each state of the neighbourhood onto the same model.'] },
+        'The board covers 760 × 410 m at 1:1000. A projector above draws each state of the neighborhood onto the same model.'] },
       buildings: { node: /Standing buildings/, dy: .03, tag: 'BUILDINGS', pages: [
         '811 standing buildings, cut from 3 mm MDF, one sheet per storey. Destroyed footprints are engraved into the base.',
         'The damage is from Israel’s genocide in Gaza, mapped from the UNOSAT assessment of 11 October 2025.'] },
@@ -1019,7 +1019,7 @@ const LV = {
         'With Maxence Grangeot they built slender walls from concrete rubble lifted by an ordinary crane (“Rising from rubble”, ROB|ARCH 2024), and with Andrea Settimi they used a projector to show builders where each piece goes (Construction Robotics, 2023).',
         'That last step is this table’s logic at full size: the same projection that shows what was lost can guide what is rebuilt. Choose STACKING to watch a simplified version build a wall.'] },
       rebuild: { at: [-.25, .96, -.1], tag: 'REBUILDING', pages: [
-        'The rebuilt state uses the neighbourhood’s own concrete, crushed into recycled aggregate and pressed into earth blocks.',
+        'The rebuilt state uses the neighborhood’s own concrete, crushed into recycled aggregate and pressed into earth blocks.',
         'The hard materials problem is the interfacial transition zone: old mortar left on the aggregate makes a weak bond with new cement.',
         'The plan keeps the courtyard-and-alley pattern people already live in. Return means their ways of building come back too.'] } },
     controls: { label: 'STATE', items: [['PRE-GENOCIDE', 'BEFORE'], ['OCT 2025', 'NOW'], ['PROPOSED', 'REBUILT'], ['WANG ET AL.', 'STACKING']], pick(E, i) { if (!E.o) return;
@@ -1028,8 +1028,8 @@ const LV = {
         [['#efe3c8', 'Kept and repaired'], ['#9fe0c9', 'Rebuilt on destroyed footprints'], ['#bf8741', 'Rubble moving: sort, crush, return']],
         [['#8f877b', 'Rubble piece, placed where it leaves the fewest gaps']]][i];
       if (i === 3) return E.readout(`<div class="t">STACKING RUBBLE</div>${LG.map(([c, t]) => row(key(c) + ' ' + t, '')).join('')}<div class="note" style="max-width:260px">Simplified 2D sketch of the idea in Wang, dos Santos and Beyer (2025, Engineering Structures): every piece is tried at every position along the top of the wall, and goes where it leaves the fewest voids. Their method works in 3D on scanned stones.</div>`);
-      E.readout(`<div class="t">${['BEFORE', 'NOW', 'REBUILT'][i]}</div>${LG.map(([c, t]) => row(key(c) + ' ' + t, '')).join('')}${row('SCALE', '1:1000 · 760 × 410 m')}<div class="note">${['Footprints before the genocide.', 'Damage: UNOSAT, 11 Oct 2025. 870 buildings: 59 destroyed, 73 severe, 156 moderate.', 'Proposal: the neighbourhood’s own rubble comes back as its new walls.'][i]}</div>`); return;
-      E.readout(`<div class="t">${['BEFORE', 'NOW', 'REBUILT'][i]}</div>${row('SCALE', '1:1000')}${row('AREA', '760 × 410 m')}${row('BUILDINGS', '811 STANDING')}<div class="note">${['Footprints before the genocide.', 'Damage: UNOSAT, 11 Oct 2025.', 'Proposed rebuilding from the neighbourhood’s own rubble.'][i]}</div>`); } },
+      E.readout(`<div class="t">${['BEFORE', 'NOW', 'REBUILT'][i]}</div>${LG.map(([c, t]) => row(key(c) + ' ' + t, '')).join('')}${row('SCALE', '1:1000 · 760 × 410 m')}<div class="note">${['Footprints before the genocide.', 'Damage: UNOSAT, 11 Oct 2025. 870 buildings: 59 destroyed, 73 severe, 156 moderate.', 'Proposal: the neighborhood’s own rubble comes back as its new walls.'][i]}</div>`); return;
+      E.readout(`<div class="t">${['BEFORE', 'NOW', 'REBUILT'][i]}</div>${row('SCALE', '1:1000')}${row('AREA', '760 × 410 m')}${row('BUILDINGS', '811 STANDING')}<div class="note">${['Footprints before the genocide.', 'Damage: UNOSAT, 11 Oct 2025.', 'Proposed rebuilding from the neighborhood’s own rubble.'][i]}</div>`); } },
     build(g, E, done) { loadGLB('table.glb').then(a => { if (!E.live()) return;
       const root = a.scene.clone(true); g.add(root);
       const tl = new THREE.TextureLoader(), tex = ['before', 'now', 'rebuilt'].map(n => { const t = tl.load('media/proj_' + n + '.jpg'); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t; });
@@ -1078,7 +1078,7 @@ const LV = {
     views: { COLUMN: [[6.5, 1.2, 8], [0, -2.6, 0]], SURFACE: [[2.6, 1.5, 2.9], [0, 0, 0]], AQUIFER: [[3.4, -3.2, 5.2], [0, -4.8, 0]] }, dist: [1.5, 20],
     text: Object.assign({ column: { at: [-1.2, .5, 1.2], tag: 'SOIL COLUMN', pages: [
         'Terra Restitutio is a fifteen-year plan to repair soil poisoned by Israel’s genocide in Gaza, with plants, fungi and time. Pick a stage below.',
-        'This is a schematic profile for the Gaza coastal plain, assembled from the soil literature. It is not a borehole log of any one site, and depth is compressed below the first metre.'] } },
+        'This is a schematic profile for the Gaza coastal plain, assembled from the soil literature. It is not a borehole log of any one site, and depth is compressed below the first meter.'] } },
       Object.fromEntries(STRATA.map(([id, top, , name, note], i) => [id, { at: [1.5, (soilY(top) + soilY(i < 5 ? STRATA[i + 1][1] : 24)) / 2, 1.5], tag: name, pages: [note] }]))),
     controls: { label: 'STAGE', items: STAGES.map(s => [s[0], s[1]]), pick(E, i, user) { if (!E.o) return; const o = E.o, s = STAGES[i], m = s[4];
       o.debris.scale.y = Math.max(.04, m[0]);
@@ -1132,7 +1132,7 @@ function showEngine() {
   SE.card = html => { const c = $('#s-card'); c.hidden = !html; c.innerHTML = html || ''; };
   SE.resize = () => { const w = host.clientWidth, h = host.clientHeight; if (!w) return; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
   addEventListener('resize', SE.resize);
-  // speech bubbles, same behaviour as level 4
+  // speech bubbles, same behavior as level 4
   let open = null, page = 0, typer = null, pages = null;
   const bub = $('#s-bubble');
   SE.say = (tag, pg, k) => { open = k || '_'; pages = pg; page = 0; $('#s-b-tag').textContent = tag; bub.hidden = false; host.classList.add('talking'); showPage(); };
@@ -1213,11 +1213,11 @@ function showLevel(i) {
 }
 let here = 3;
 const HOW = [
-  ['Two paints that match, until they don’t.', ['Tap each ★ to read what you are looking at.', 'Switch the light and the eye along the bottom; watch the seam between the two cards.', 'The number on the right is the colour difference: about 1 or more is visible.']],
+  ['Two paints that match, until they don’t.', ['Tap each ★ to read what you are looking at.', 'Switch the light and the eye along the bottom; watch the seam between the two cards.', 'The number on the right is the color difference: about 1 or more is visible.']],
   ['A lens that reads materials.', ['Run the demo along the bottom: PLACE, SCAN, READ, PARTS.', 'Tap each ★ for the part it marks.', 'Drag, or use ▲ ◀ ▶ ▼ + −, to look around.']],
   ['A chair grown like bone, and three pillows.', ['Tap each ★ on the frame, the shell and the pillows.', 'BOTH, FRAME, LATTICE along the bottom show each system alone.', 'PILLOWS, top left, flies to the pillows.']],
-  ['A prayer hall whose glass follows the sun.', ['Pick a day and a prayer time along the bottom; the sun moves and the glass recolours.', 'Tap each ★ on the building.', 'Views top left take you inside and up.']],
-  ['A table that shows a neighbourhood lost and rebuilt.', ['Step through BEFORE, NOW and REBUILT; the panel on the right explains every colour.', 'STACKING builds a wall from rubble, piece by piece.', 'Tap each ★ for the story behind it.']],
+  ['A prayer hall whose glass follows the sun.', ['Pick a day and a prayer time along the bottom; the sun moves and the glass recolors.', 'Tap each ★ on the building.', 'Views top left take you inside and up.']],
+  ['A table that shows a neighborhood lost and rebuilt.', ['Step through BEFORE, NOW and REBUILT; the panel on the right explains every color.', 'STACKING builds a wall from rubble, piece by piece.', 'Tap each ★ for the story behind it.']],
   ['Soil, repaired over fifteen years.', ['Step through the six stages along the bottom, year 0 to 15+.', 'Watch the cut face: green is RDX moving down with water.', 'Tap each ★ on a layer to read it.']]];
 const seenHow = {}, READ = {};
 function howShow(i) { const h = $('#howto'), [goal, steps] = HOW[i];
@@ -1247,7 +1247,7 @@ document.querySelectorAll('.js-set').forEach(b => b.onclick = () => openSheet('#
 drawLevels();
 { const lv = { 0: 'METAMERIC VOID', 1: 'MATERIAL LENS', 2: 'BIOMIMETIC FURNITURE', 4: 'RUBBLE TO RELIEF', 5: 'TERRA RESTITUTIO' };
   $('#text-version').innerHTML += Object.entries(lv).map(([i, n]) => `<h3>LEVEL ${+i + 1} · ${LEVELS[i][0].toUpperCase()} · ${n}</h3>` + Object.values(LV[i].text).map(t => `<h3>${t.tag}</h3>` + t.pages.map(p => `<p>${p}</p>`).join('')).join('')).join('')
-    + '<h3>TITLE SCREEN</h3><p>The rainy alley is drawn in code, framed after Pexels video 36920052 (wet street with shutters), used as a reference. It renders at low resolution and snaps to a fixed 28-colour palette. The name sticker and its wear are made with CSS and SVG filters; the level panels follow Persona 5’s menus as a style reference.</p>' + '<h3>TERRA RESTITUTIO · STAGES</h3>' + STAGES.map(s => `<p><b>${s[2]}</b> (${s[0] === 'YEAR 0' ? 'year 0' : 'years ' + s[0]}). ${s[3]}</p>`).join(''); }
+    + '<h3>TITLE SCREEN</h3><p>The rainy alley is drawn in code, framed after Pexels video 36920052 (wet street with shutters), used as a reference. It renders at low resolution and snaps to a fixed 28-color palette. The name sticker and its wear are made with CSS and SVG filters; the level panels follow Persona 5’s menus as a style reference.</p>' + '<h3>TERRA RESTITUTIO · STAGES</h3>' + STAGES.map(s => `<p><b>${s[2]}</b> (${s[0] === 'YEAR 0' ? 'year 0' : 'years ' + s[0]}). ${s[3]}</p>`).join(''); }
 
 /* ---------------- camera: hand tracking (MediaPipe Hand Landmarker) ---------------- */
 const MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
