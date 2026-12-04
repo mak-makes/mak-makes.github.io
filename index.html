@@ -141,8 +141,24 @@ button.lvl{width:100%;text-align:left;color:inherit;background:none;border:0;bor
 button.lvl:hover b,button.lvl:focus-visible b{color:var(--sodium)}
 .pills{flex-wrap:wrap;justify-content:center}
 .bar{display:inline-block;height:9px;background:var(--level);vertical-align:-1px}
+.key{display:inline-block;width:10px;height:10px;vertical-align:-1px;margin-right:4px;box-shadow:1px 1px 0 #000}
 .hud-right button:nth-child(3){transform:rotate(-2deg)}
 #show .board .h{display:none}
+#howto{position:fixed;z-index:12;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-.8deg);width:min(460px,calc(100% - 32px));background:#111;color:#e8e2d6;padding:20px 22px 18px;box-shadow:6px 6px 0 #000;font:15px/1.5 var(--f-hud)}
+#howto b{font:14px var(--f-pix);letter-spacing:.1em;color:var(--sodium)}
+#howto .goal{font-size:19px;margin:8px 0 6px}
+#howto ol{margin:0 0 10px 1.2em;padding:0}#howto li{margin:3px 0}
+#howto .route{font-size:13px;opacity:.75;margin:0 0 12px}
+#howto button{background:var(--sodium);color:#111;font:16px var(--f-pix);padding:8px 20px;letter-spacing:.1em}
+.js-next .cnt{font-size:.8em;opacity:.85}
+.js-next.ready{background:var(--sodium)!important;color:#111!important;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(4px) rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){.js-next.ready{animation:none}}
+#show .receipt{max-width:330px}
+#show .pills.many button span{font-size:15px}
+#s-card{left:max(24px,env(safe-area-inset-left,0px));bottom:calc(118px + env(safe-area-inset-bottom,0px));max-width:400px;background:#111;color:#e8e2d6;padding:12px 14px 13px;font:13px/1.45 var(--f-hud);box-shadow:4px 4px 0 #000;transform:rotate(-.6deg)}
+#s-card b{display:block;font:13px var(--f-pix);letter-spacing:.08em;color:var(--level);margin-bottom:5px}
+@media (max-width:760px),(max-aspect-ratio:3/4){#s-card{left:10px;right:56px;bottom:calc(150px + env(safe-area-inset-bottom,0px));font-size:12px;max-width:none}}
 #cam-view{position:absolute;z-index:9;right:max(24px,env(safe-area-inset-right,0px));top:calc(96px + env(safe-area-inset-top,0px));width:136px;background:#111;padding:5px;transform:rotate(2deg);box-shadow:4px 4px 0 #000}
 #cam-view video{display:block;width:100%;transform:scaleX(-1);image-rendering:pixelated}
 #cam-view button{position:absolute;right:-8px;top:-8px;width:26px;height:26px;background:var(--level);color:#fff;font:14px var(--f-hud)}
@@ -180,7 +196,7 @@ button.lvl:hover b,button.lvl:focus-visible b{color:var(--sodium)}
   <section id="level" class="lvlsec" aria-label="Level 4, Iridescent Prayer" hidden>
     <div id="loading" class="loading">LOADING THE MOSQUE…</div>
     <div class="hud hud-tag slab worn"><span class="hand">LEVEL <i>4</i></span><span class="nm">10 m · IRIDESCENT PRAYER</span></div>
-    <div class="hud hud-right"><button id="btn-settings" type="button" class="worn">OPTIONS</button><button id="btn-menu" type="button" class="worn">MENU</button><button type="button" class="worn js-next" aria-label="Next level"><span class="lg">NEXT </span>›</button></div>
+    <div class="hud hud-right"><button id="btn-settings" type="button" class="worn">OPTIONS</button><button id="btn-menu" type="button" class="worn">MENU</button><button type="button" class="worn js-next" aria-label="Next level"><span class="lg">NEXT </span>›<span class="cnt"></span></button></div>
     <div class="hud views" id="views" role="group" aria-label="Views"></div>
     <div class="hud timetable">
       <div id="seasons" role="group" aria-label="Day of the year"></div>
@@ -195,11 +211,12 @@ button.lvl:hover b,button.lvl:focus-visible b{color:var(--sodium)}
   <section id="show" class="lvlsec" aria-label="Level" hidden>
     <div id="s-loading" class="loading">LOADING…</div>
     <div class="hud hud-tag slab worn"><span class="hand">LEVEL <i id="s-n">1</i></span><span class="nm" id="s-nm"></span></div>
-    <div class="hud hud-right"><button type="button" class="worn js-set">OPTIONS</button><button type="button" class="worn js-menu">MENU</button><button type="button" class="worn js-next" aria-label="Next level"><span class="lg">NEXT </span>›</button></div>
+    <div class="hud hud-right"><button type="button" class="worn js-set">OPTIONS</button><button type="button" class="worn js-menu">MENU</button><button type="button" class="worn js-next" aria-label="Next level"><span class="lg">NEXT </span>›<span class="cnt"></span></button></div>
     <div class="hud views" id="s-views" role="group" aria-label="Views"></div>
     <div class="hud timetable"><div class="board"><span class="h" id="s-ctl-h" aria-hidden="true"></span><div id="s-ctl" class="pills" role="group" aria-label="Controls"></div></div></div>
     <div class="hud navpad" role="group" aria-label="Move the view"><button type="button" data-nav="up" aria-label="Look up">▲</button><button type="button" data-nav="left" aria-label="Turn left">◀</button><button type="button" data-nav="right" aria-label="Turn right">▶</button><button type="button" data-nav="down" aria-label="Look down">▼</button><button type="button" data-nav="in" aria-label="Move closer">+</button><button type="button" data-nav="out" aria-label="Move back">−</button></div>
     <div class="hud receipt worn" id="s-readout" aria-live="polite"></div>
+    <div id="s-card" class="hud worn" hidden aria-live="polite"></div>
     <div id="s-spots"></div>
     <div id="s-bubble" class="bubble" hidden role="dialog" aria-live="polite"><div class="back"></div><div class="face"></div><div class="tail"></div><div class="tag" id="s-b-tag"></div><button class="x" id="s-b-x" type="button" aria-label="Close">✕</button><div class="txt" id="s-b-txt"></div><div class="nav" id="s-b-nav"></div></div>
   </section>
@@ -231,6 +248,7 @@ button.lvl:hover b,button.lvl:focus-visible b{color:var(--sodium)}
     <h3>MORE</h3><p><button type="button" id="menu-title" class="pill">BACK TO TITLE</button></p>
   </div></section>
   <div id="toast" hidden role="status"></div>
+  <div id="howto" hidden role="dialog" aria-label="How to play"></div>
   <div id="cam-view" hidden><video muted playsinline aria-label="Your camera"></video><button id="cam-x" type="button" aria-label="Turn the camera off">✕</button></div>
   <div id="hand" hidden aria-hidden="true"></div>
 </div>
@@ -852,18 +870,29 @@ const STAGES = [
 const CONTAM = ['DEBRIS', 'ASBESTOS', 'METALS, AVAILABLE', 'METALS, TOTAL', 'TNT', 'RDX', 'WHITE PHOSPHORUS'];
 const soilY = d => -1.25 * Math.sqrt(d);   // depth compressed below the first metre
 
+const seeded = k => () => (k = (k * 16807) % 2147483647) / 2147483647;
+function flow(n, color, size) {   // particles that a level moves along its own paths each frame
+  const g = new THREE.BufferGeometry(), p = new Float32Array(n * 3); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+  const pts = new THREE.Points(g, new THREE.PointsMaterial({ color, size, sizeAttenuation: true, transparent: true, opacity: .95, depthWrite: false, toneMapped: false }));
+  pts.frustumCulled = false; pts.userData.t = Float32Array.from({ length: n }, (_, i) => i / n); return pts;
+}
+const key = c => `<b class="key" style="background:${c}"></b>`;
 const row = (a, b) => `<div class="r"><span>${a}</span><span>${b}</span></div>`;
 const LV = {
   0: { color: '#b32f5d', bg: '#0b0b0d', ground: '#151517', groundR: 8, env: false, hemi: .25, key: [2, 4, 3, 1.2], shadow: 2,
     views: { PAIR: [[0, 1.45, 3.1], [0, 1.3, 0]], CLOSE: [[.45, 1.4, 1.25], [0, 1.35, 0]], SIDE: [[2.6, 2.1, 1.9], [0, 1.2, 0]] }, dist: [.8, 9],
     text: {
+      void: { tag: 'THE VOID', at: [-.62, 1.0, .41], pages: [
+        'Metameric Void is the gap between what is there and what an eye can tell apart. Two surfaces can reflect different light and still look identical, because every eye squeezes a spectrum into a few cone signals.',
+        'Every species squeezes it differently. A pair that is a perfect match for us can be obvious to a bird or a bee, and the reverse. The void is the colour difference that exists for one eye and not another.',
+        'This level is the first step of that question, measured: two paints, five lights, and one human eye changed by a single gene.'] },
       pair: { tag: 'THE PAIR', at: [0, 1.82, .04], pages: [
         'Two paint mixtures, computed to match exactly in daylight: ΔE00 = 0.00. Both read as a moderate red.',
         'They match because the eye turns a whole spectrum into three cone signals. Two different spectra can give the same three numbers. That pair is a metamer.'] },
       light: { tag: 'THE LIGHT', at: [.55, 2.25, .45], pages: [
         'Change the light and the pair separates: ΔE00 = 3.52 under tungsten, 3.68 under cool-white fluorescent.',
         'Around ΔE00 = 1, a difference starts to show when the two sit side by side. The new light weights the wavelengths differently, so the two spectra stop giving the same signals.'] },
-      eye: { tag: 'THE EYE', at: [0, .62, .44], pages: [
+      eye: { tag: 'THE EYE', at: [.3, .8, .41], pages: [
         'Then I changed the eye instead. Shifting the red-sensitive cone by 5 nm, about what one amino-acid change (Ser180Ala) does, moved the match only to ΔE00 = 0.10.',
         'The light mattered more than thirty times as much as the eye. A protan viewer, without that cone, still sees a perfect match.',
         'A modelled fourth cone type would see a 4.65% contrast between the two samples.'] } },
@@ -875,15 +904,15 @@ const LV = {
     build(g, E, done) {
       const plinth = new THREE.Mesh(new THREE.BoxGeometry(1.5, .85, .8), new THREE.MeshStandardMaterial({ color: 0x1e1e21, roughness: .8 })); plinth.position.y = .425;
       const stand = new THREE.Mesh(new THREE.BoxGeometry(1.26, .86, .03), new THREE.MeshStandardMaterial({ color: 0x0c0c0d, roughness: .6 })); stand.position.set(0, 1.35, -.02);
-      const card = x => { const m = new THREE.MeshBasicMaterial({ toneMapped: false }), c = new THREE.Mesh(new THREE.PlaneGeometry(.598, .8), m); c.position.set(x, 1.35, .0); g.add(c); return m; };
+      const card = x => { const m = new THREE.MeshBasicMaterial({ toneMapped: false }), c = new THREE.Mesh(new THREE.PlaneGeometry(.6005, .8), m); c.position.set(x, 1.35, .0); g.add(c); return m; };
       const a = card(-.3), b = card(.3);
       const lamp = new THREE.MeshBasicMaterial({ toneMapped: false }), bar = new THREE.Mesh(new THREE.BoxGeometry(1.4, .035, .07), lamp); bar.position.set(0, 2.25, .45);
       const pl = new THREE.PointLight(0xffffff, 1.4, 6); pl.position.set(0, 2.1, .6);
       for (const [x, n] of [[-.3, '1'], [.3, '2']]) { const s = textSprite(n, .07); s.position.set(x - .01, .88, .41); g.add(s); }
       plinth.castShadow = plinth.receiveShadow = true; g.add(plinth, stand, bar, pl); E.o = { a, b, lamp, pl }; done(); } },
 
-  1: { color: '#7a80a8', bg: '#d8d2c8', ground: '#d2cbc0', groundR: 12, hemi: .5, key: [1.5, 3, 2, 2.2], shadow: .8,
-    views: { FRONT: [[.3, .5, 1.0], [0, .25, 0]], SIDE: [[-1.05, .45, .35], [0, .25, 0]], STAGE: [[.1, .55, .38], [.03, .05, 0]] }, dist: [.25, 3],
+  1: { color: '#7a80a8', bg: '#c9c2b6', ground: '#c4bcaf', groundR: 12, hemi: .35, key: [1.2, 2.6, 1.6, 2.6], shadow: .8, envI: .7,
+    views: { FRONT: [[.3, .5, 1.0], [0, .25, 0]], SIDE: [[-1.05, .45, .35], [0, .25, 0]], STAGE: [[.12, .42, .42], [.03, .06, 0]] }, dist: [.2, 3],
     text: {
       head: { node: /Head housing/, dy: .09, tag: 'THE HEAD', pages: [
         'The head holds a pico projector, an Intel RealSense D435 depth camera and a Leap Motion Controller 2 hand tracker.',
@@ -896,17 +925,56 @@ const LV = {
         'The instrument is designed around five accessibility profiles, so gestures are never the only way in.'] },
       base: { node: /Base \(terrazzo\)/, dy: .02, dx: .2, tag: 'THE BASE', pages: [
         'The base is cast terrazzo made with recycled concrete aggregate, the material Rubble to Relief proposes at the scale of a neighbourhood.'] } },
-    controls: { label: 'VIEW', items: [['MODEL', 'ASSEMBLED'], ['MODEL', 'EXPLODED']], pick(E, i) { E.o.to = i; E.o.s = performance.now(); } },
+    controls: { label: 'DEMO', items: [['1', 'PLACE'], ['2', 'SCAN'], ['3', 'READ'], ['4', 'PARTS']], pick(E, i) { const o = E.o; if (!o) return;
+      o.to = i === 3 ? 1 : 0; o.s = performance.now(); o.step = i; o.scan.visible = i === 1; o.beam.visible = o.read.visible = i === 2;
+      const T = [['PLACE', 'A piece of concrete rubble goes on the stage. There is nothing to set up: the instrument waits for something to read.'],
+        ['SCAN', 'The depth camera measures the sample’s shape in three dimensions, line by line, so the projection can fit its real surface.'],
+        ['READ', 'The projector draws onto the sample itself: what it is, and how it is made. Here the aggregate is outlined in the cement, the structure that decides whether rubble can be reused.'],
+        ['PARTS', 'Head: pico projector, RealSense D435 depth camera, Leap Motion Controller 2. Stage: ferrofluid cell, Peltier plate under thermochromic film, 365 nm UV ring. Base: terrazzo with recycled aggregate.']][i];
+      E.readout(`<div class="t">${i + 1} · ${T[0]}</div><div class="note" style="max-width:250px">${T[1]}</div>${row('SIZE', '520 × 331 × 445 mm')}<div class="note">Concept design. Not yet built or tested with users.</div>`); } },
     build(g, E, done) { Promise.all([loadGLB('lens.glb'), loadGLB('lens_exploded.glb')]).then(([a, b]) => { if (!E.live()) return;
       const root = a.scene.clone(true); g.add(root); const parts = [];
-      meshes(root).forEach(m => { const n = m.material.name;
-        if (/Projection/.test(n)) { m.material = m.material.clone(); m.material.emissive = m.material.color.clone(); m.material.emissiveIntensity = .8; m.castShadow = false; }
-        if (/UV ring/.test(n)) { m.material = m.material.clone(); m.material.emissive = new THREE.Color(0x6a4cff); m.material.emissiveIntensity = 1.2; } });
+      // terrazzo: recycled aggregate chips in a pale matrix
+      const tc = document.createElement('canvas'); tc.width = tc.height = 512; const tx = tc.getContext('2d'), r = seeded(11);
+      tx.fillStyle = '#d9d3c8'; tx.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 900; i++) { tx.fillStyle = ['#8f877b', '#b8ad9c', '#6f665c', '#c9a98a', '#a39b90'][i % 5]; tx.beginPath(); const x = r() * 512, y = r() * 512, R = 2 + r() * 9;
+        for (let k = 0; k < 6; k++) { const an = k / 6 * 6.28, rr = R * (.6 + r() * .5); tx.lineTo(x + Math.cos(an) * rr, y + Math.sin(an) * rr); } tx.fill(); }
+      const terr = new THREE.CanvasTexture(tc); terr.encoding = THREE.sRGBEncoding; terr.wrapS = terr.wrapT = THREE.RepeatWrapping; terr.repeat.set(2, 2);
+      let sample = null;
+      meshes(root).forEach(m => { const n = m.material.name; m.material = m.material.clone(); m.material.envMapIntensity = .7;
+        if (/Base/.test(n)) { m.material.map = terr; m.material.color.set(0xffffff); m.material.roughness = .55; }
+        if (/Housing/.test(n)) m.material.roughness = .45;
+        if (/Mast|Stage/.test(n)) { m.material.roughness = .35; m.material.metalness = .6; }
+        if (/Accents/.test(n)) { m.material.metalness = 1; m.material.roughness = .3; }
+        if (/Projection/.test(n)) m.visible = false;
+        if (/Rubble sample/.test(n)) sample = m;
+        if (/UV ring/.test(n)) { m.material.emissive = new THREE.Color(0x6a4cff); m.material.emissiveIntensity = 1.2; } });
       root.traverse(o => { if (!o.name || o === root) return; const t = b.scene.getObjectByName(o.name); if (t && o.parent === root) parts.push([o, o.position.clone(), t.position.clone()]); });
-      E.o = { parts, to: 0, s: 0, k: 0 };
-      E.tick = now => { const o = E.o, d = Math.min(1, (now - o.s) / 1200); const goal = o.to; if (Math.abs(o.k - goal) < 1e-3) return;
-        o.k = S.reduce ? goal : o.k + (goal - o.k) * Math.min(1, d * .12 + .04); for (const [m, p0, p1] of parts) m.position.lerpVectors(p0, p1, o.k); };
-      E.readout(`<div class="t">LENS</div>${row('SIZE', '520 × 340 × 450 mm')}${row('SENSING', 'DEPTH, HANDS')}${row('LIGHT', 'PROJECTOR, 365 nm UV')}${row('PARTS', parts.length)}<div class="note">Concept design. Not yet built or tested with users.</div>`);
+      const head = byName(root, /Head housing/), sb = new THREE.Box3().setFromObject(sample || byName(root, /Stage plate/)), hb = new THREE.Box3().setFromObject(head);
+      const sc = sb.getCenter(new THREE.Vector3()), lens = new THREE.Vector3(hb.getCenter(new THREE.Vector3()).x, hb.min.y, hb.getCenter(new THREE.Vector3()).z);
+      const span = Math.max(sb.max.x - sb.min.x, sb.max.z - sb.min.z) * 1.5;
+      // depth scan: lines sweeping across the sample
+      const scan = new THREE.Mesh(new THREE.PlaneGeometry(span, span), new THREE.MeshBasicMaterial({ color: 0x5cffb0, transparent: true, opacity: .0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
+      scan.rotation.x = -Math.PI / 2; scan.position.set(sc.x, sb.max.y + .002, sc.z);
+      const sl = document.createElement('canvas'); sl.width = 64; sl.height = 256; const sx = sl.getContext('2d'); sx.fillStyle = '#000'; sx.fillRect(0, 0, 64, 256);
+      for (let y = 0; y < 256; y += 16) { sx.fillStyle = '#fff'; sx.fillRect(0, y, 64, 2); } const st = new THREE.CanvasTexture(sl); st.wrapT = THREE.RepeatWrapping;
+      scan.material.map = st; scan.material.opacity = .9;
+      // projection: outlines of aggregate drawn onto the sample, plus a label
+      const pc = document.createElement('canvas'); pc.width = pc.height = 512; const px = pc.getContext('2d'), r2 = seeded(5);
+      px.strokeStyle = '#ffd9a0'; px.lineWidth = 3;
+      for (let i = 0; i < 26; i++) { const x = 90 + r2() * 330, y = 90 + r2() * 330, R = 14 + r2() * 26; px.beginPath();
+        for (let k = 0; k <= 7; k++) { const an = k / 7 * 6.28, rr = R * (.65 + r2() * .45); px.lineTo(x + Math.cos(an) * rr, y + Math.sin(an) * rr); } px.stroke(); }
+      px.font = 'bold 34px sans-serif'; px.fillStyle = '#ffd9a0'; px.fillText('CONCRETE', 30, 46); px.font = '24px sans-serif'; px.fillText('aggregate 41%  ·  old mortar on chips', 30, 488);
+      const pt = new THREE.CanvasTexture(pc); pt.encoding = THREE.sRGBEncoding;
+      const read = new THREE.Mesh(new THREE.PlaneGeometry(span * 1.3, span * 1.3), new THREE.MeshBasicMaterial({ map: pt, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+      read.rotation.x = -Math.PI / 2; read.position.set(sc.x, sb.max.y + .003, sc.z);
+      const h = lens.y - sb.max.y, beam = new THREE.Mesh(new THREE.ConeGeometry(span * .62, h, 32, 1, true), new THREE.MeshBasicMaterial({ color: 0xfff0d8, transparent: true, opacity: .07, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+      beam.position.set((lens.x + sc.x) / 2, sb.max.y + h / 2, (lens.z + sc.z) / 2);
+      g.add(scan, read, beam);
+      E.o = { parts, to: 0, s: 0, k: 0, scan, read, beam, step: 0 };
+      E.tick = now => { const o = E.o; st.offset.y = -(now / 2500) % 1; read.material.opacity = .75 + .25 * Math.sin(now / 400);
+        const show = o.k < .05; if (o.step === 1) scan.visible = show; if (o.step === 2) beam.visible = read.visible = show;
+        if (Math.abs(o.k - o.to) < 1e-3) return; o.k = S.reduce ? o.to : o.k + (o.to - o.k) * .08; for (const [m, p0, p1] of parts) m.position.lerpVectors(p0, p1, o.k); };
       done(); }).catch(E.fail); } },
 
   2: { color: '#9e7c5a', bg: '#e2dcd2', ground: '#dbd4c9', groundR: 14, hemi: .5, key: [2, 4, 2.5, 2.4], shadow: 2,
@@ -938,7 +1006,7 @@ const LV = {
       done(); }).catch(E.fail); } },
 
   4: { color: '#bf8741', bg: '#111113', ground: '#19191b', groundR: 10, hemi: .12, key: [1.5, 4, 1.5, .5], shadow: 1.2, envI: .25,
-    views: { TABLE: [[1.25, 1.65, 1.35], [0, .9, 0]], ABOVE: [[0, 2.05, .02], [0, .9, 0]], STREET: [[.28, .99, .26], [.02, .915, 0]] }, dist: [.12, 5],
+    views: { TABLE: [[1.25, 1.65, 1.35], [0, .9, 0]], ABOVE: [[0, 2.05, .02], [0, .9, 0]], STREET: [[.28, .99, .26], [.02, .915, 0]], WALL: [[1.55, .55, 1.15], [.95, .28, 0]] }, dist: [.12, 5],
     text: {
       table: { node: /Table top/, dy: .02, dx: .42, dz: .26, tag: 'THE TABLE', pages: [
         'A projected reconstruction table for al-Daraj, around the Great Omari Mosque in Gaza City’s Old City.',
@@ -946,12 +1014,21 @@ const LV = {
       buildings: { node: /Standing buildings/, dy: .03, tag: 'BUILDINGS', pages: [
         '811 standing buildings, cut from 3 mm MDF, one sheet per storey. Destroyed footprints are engraved into the base.',
         'The damage is from Israel’s genocide in Gaza, mapped from the UNOSAT assessment of 11 October 2025.'] },
+      wall: { at: [.95, .62, 0], tag: 'STACKING', pages: [
+        'Rubble does not have to be crushed to be reused. At EPFL, Qianqing Wang, Ketson dos Santos and Katrin Beyer plan walls from irregular stones by testing each one against the wall’s surface with discrete convolution, the way a mason judges fit by eye (Engineering Structures, 2025).',
+        'With Maxence Grangeot they built slender walls from concrete rubble lifted by an ordinary crane (“Rising from rubble”, ROB|ARCH 2024), and with Andrea Settimi they used a projector to show builders where each piece goes (Construction Robotics, 2023).',
+        'That last step is this table’s logic at full size: the same projection that shows what was lost can guide what is rebuilt. Choose STACKING to watch a simplified version build a wall.'] },
       rebuild: { at: [-.25, .96, -.1], tag: 'REBUILDING', pages: [
         'The rebuilt state uses the neighbourhood’s own concrete, crushed into recycled aggregate and pressed into earth blocks.',
         'The hard materials problem is the interfacial transition zone: old mortar left on the aggregate makes a weak bond with new cement.',
         'The plan keeps the courtyard-and-alley pattern people already live in. Return means their ways of building come back too.'] } },
-    controls: { label: 'STATE', items: [['PRE-GENOCIDE', 'BEFORE'], ['OCT 2025', 'NOW'], ['PROPOSED', 'REBUILT']], pick(E, i) { if (!E.o) return;
-      E.o.u.value = E.o.tex[i];
+    controls: { label: 'STATE', items: [['PRE-GENOCIDE', 'BEFORE'], ['OCT 2025', 'NOW'], ['PROPOSED', 'REBUILT'], ['WANG ET AL.', 'STACKING']], pick(E, i) { if (!E.o) return;
+      const o = E.o; o.u.value = o.tex[Math.min(i, 2)]; o.flow.visible = i === 2; o.wall.visible = i === 3; if (i === 3) { o.t0 = performance.now(); E.fly = null; document.querySelector('#s-views [data-view="WALL"]').click(); }
+      const LG = [[['#efe3c8', 'Building standing']], [['#efe3c8', 'Standing, no visible damage'], ['#ffb347', 'Moderate damage'], ['#ff7a3d', 'Severe damage'], ['#ff5a3c', 'Destroyed (dashed outline)']],
+        [['#efe3c8', 'Kept and repaired'], ['#9fe0c9', 'Rebuilt on destroyed footprints'], ['#bf8741', 'Rubble moving: sort, crush, return']],
+        [['#8f877b', 'Rubble piece, placed where it leaves the fewest gaps']]][i];
+      if (i === 3) return E.readout(`<div class="t">STACKING RUBBLE</div>${LG.map(([c, t]) => row(key(c) + ' ' + t, '')).join('')}<div class="note" style="max-width:260px">Simplified 2D sketch of the idea in Wang, dos Santos and Beyer (2025, Engineering Structures): every piece is tried at every position along the top of the wall, and goes where it leaves the fewest voids. Their method works in 3D on scanned stones.</div>`);
+      E.readout(`<div class="t">${['BEFORE', 'NOW', 'REBUILT'][i]}</div>${LG.map(([c, t]) => row(key(c) + ' ' + t, '')).join('')}${row('SCALE', '1:1000 · 760 × 410 m')}<div class="note">${['Footprints before the genocide.', 'Damage: UNOSAT, 11 Oct 2025. 870 buildings: 59 destroyed, 73 severe, 156 moderate.', 'Proposal: the neighbourhood’s own rubble comes back as its new walls.'][i]}</div>`); return;
       E.readout(`<div class="t">${['BEFORE', 'NOW', 'REBUILT'][i]}</div>${row('SCALE', '1:1000')}${row('AREA', '760 × 410 m')}${row('BUILDINGS', '811 STANDING')}<div class="note">${['Footprints before the genocide.', 'Damage: UNOSAT, 11 Oct 2025.', 'Proposed rebuilding from the neighbourhood’s own rubble.'][i]}</div>`); } },
     build(g, E, done) { loadGLB('table.glb').then(a => { if (!E.live()) return;
       const root = a.scene.clone(true); g.add(root);
@@ -965,7 +1042,37 @@ const LV = {
             .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nvec3 pj = texture2D(tProj, vec2((vWP.x + .38) / .76, 1.0 - (vWP.z + .205) / .41)).rgb; diffuseColor.rgb *= pj * 1.1; totalEmissiveRadiance += pj * .45;'); };
         mt.customProgramCacheKey = () => 'proj'; });
       const spot = new THREE.SpotLight(0xfff4e0, 3, 6, .5, .6); spot.position.set(0, 2.6, .6); spot.target.position.set(0, .9, 0); g.add(spot, spot.target);
-      E.o = { u, tex }; done(); }).catch(E.fail); } },
+      // material flow: destroyed footprints > one sorting point > new footprints
+      const flowPts = flow(900, 0xffb45a, .009), from = [], to = [], SORT = new THREE.Vector3(.36, .93, .19);
+      const pick = (img, test, out) => { const c = document.createElement('canvas'); c.width = 200; c.height = 108; const x = c.getContext('2d'); x.drawImage(img, 0, 0, 200, 108);
+        const d = x.getImageData(0, 0, 200, 108).data; for (let j = 0; j < d.length; j += 4) if (test(d[j], d[j + 1], d[j + 2])) { const k = j / 4; out.push(new THREE.Vector3((k % 200) / 200 * .76 - .38, .915, Math.floor(k / 200) / 108 * .41 - .205)); } };
+      const ready = () => { if (!tex[1].image || !tex[2].image) return setTimeout(ready, 200);
+        pick(tex[1].image, (r, g2, b2) => r > 230 && g2 < 120 && b2 < 90, from); pick(tex[2].image, (r, g2, b2) => g2 > 190 && b2 > 170 && r < 200, to); };
+      ready(); flowPts.visible = false; g.add(flowPts);
+      const P = flowPts.geometry.attributes.position, tt = flowPts.userData.t, rf = seeded(3), ia = Array.from({ length: 900 }, () => rf()), ib = Array.from({ length: 900 }, () => rf());
+      const v = new THREE.Vector3(), q = (a2, b2, t, hgt) => v.copy(a2).lerp(b2, t).setY(a2.y + (b2.y - a2.y) * t + Math.sin(t * Math.PI) * hgt);
+      // stacking wall beside the table: greedy fit along the top of the wall (1D discrete convolution)
+      const wall = new THREE.Group(), C = 60, cell = .01, land = new Float32Array(C), rs = seeded(9), stones = [];
+      for (let n = 0; n < 160 && Math.max(...land) < 40; n++) {
+        const w = 4 + Math.floor(rs() * 7), hgt = 2.5 + rs() * 3.5, bot = [], top = [];
+        for (let i = 0; i <= w; i++) { bot.push(rs() * 1.2 * Math.sin(i / w * Math.PI)); top.push(hgt - rs() * 1.4 * Math.sin(i / w * Math.PI)); }
+        let best = null;
+        for (let x = 0; x <= C - w; x++) { let rest = 0; for (let i = 0; i < w; i++) rest = Math.max(rest, land[x + i] - bot[i]);
+          let voids = 0; for (let i = 0; i < w; i++) voids += rest + bot[i] - land[x + i];
+          const score = voids + rest * .8; if (!best || score < best.score) best = { x, rest, score }; }
+        const sh = new THREE.Shape(); sh.moveTo(best.x * cell, (best.rest + bot[0]) * cell);
+        for (let i = 1; i <= w; i++) sh.lineTo((best.x + i) * cell, (best.rest + bot[i]) * cell);
+        for (let i = w; i >= 0; i--) sh.lineTo((best.x + i) * cell, (best.rest + top[i]) * cell);
+        for (let i = 0; i < w; i++) land[best.x + i] = best.rest + top[i];
+        const gm = new THREE.ExtrudeGeometry(sh, { depth: .04 + rs() * .02, bevelEnabled: true, bevelSize: .002, bevelThickness: .002, bevelSegments: 1 });
+        const sm = new THREE.Mesh(gm, new THREE.MeshStandardMaterial({ color: srgb(['#8f877b', '#a39b90', '#7d766c', '#b5ab9c'][n % 4]), roughness: .9 }));
+        sm.castShadow = sm.receiveShadow = true; stones.push(sm); wall.add(sm); }
+      wall.position.set(.65, 0, .03); wall.visible = false; g.add(wall);
+      E.o = { u, tex, flow: flowPts, wall, t0: 0 };
+      E.tick = now => { if (flowPts.visible && from.length && to.length) { for (let i = 0; i < 900; i++) { tt[i] = (tt[i] + .0025) % 1; const t = tt[i], A = from[Math.floor(ia[i] * from.length)], B = to[Math.floor(ib[i] * to.length)];
+            if (t < .5) q(A, SORT, t * 2, .06); else q(SORT, B, (t - .5) * 2, .06); P.setXYZ(i, v.x, v.y, v.z); } P.needsUpdate = true; }
+        if (wall.visible) { const k = (now - E.o.t0) / 180; stones.forEach((m, i) => { const f = Math.max(0, Math.min(1, k - i)); m.visible = f > 0; m.position.y = (1 - f) * .3; }); } };
+      done(); }).catch(E.fail); } },
 
   5: { color: '#7b8843', bg: '#1c1915', ground: '#000', groundR: 0, hemi: .45, key: [6, 9, 7, 2.2], shadow: 5,
     views: { COLUMN: [[6.5, 1.2, 8], [0, -2.6, 0]], SURFACE: [[2.6, 1.5, 2.9], [0, 0, 0]], AQUIFER: [[3.4, -3.2, 5.2], [0, -4.8, 0]] }, dist: [1.5, 20],
@@ -980,8 +1087,9 @@ const LV = {
       o.char.visible = i >= 2; o.grass.visible = i >= 3; o.fungi.visible = i >= 4; o.trees.visible = i >= 5;
       for (const k of ['char', 'grass', 'fungi', 'trees']) o[k].position.y = top;
       E.readout(`<div class="t">${s[1]} · ${s[0] === 'YEAR 0' ? s[0] : 'YEARS ' + s[0]}</div>` + CONTAM.map((c, j) => row(c, `<b class="bar" style="width:${Math.round(m[j] * 70)}px"></b>`)).join('') +
-        `<div class="note">Illustrative, relative to year 0: the direction and size of each effect in the cited studies, not site measurements.</div>`);
-      if (user) E.say(s[2].toUpperCase(), [s[3]]); } },
+        `<div class="note">${key('#9fd36a')} RDX moving down with water &nbsp; ${key('#d9d4cc')} metals plants can take up</div><div class="note">Illustrative, relative to year 0: the direction and size of each effect in the cited studies, not site measurements.</div>`);
+      o.mult = m; E.card(`<b>${s[2].toUpperCase()}</b>${s[3]}`);
+      o.stage = i; } },
     build(g, E, done) {
       const W = 3, mat = c => new THREE.MeshStandardMaterial({ color: new THREE.Color(...c).convertSRGBToLinear(), roughness: .95 }), o = {};
       STRATA.forEach(([id, top, col], i) => { const y0 = soilY(top), y1 = soilY(i < 5 ? STRATA[i + 1][1] : 24), m = new THREE.Mesh(new THREE.BoxGeometry(W, y0 - y1, W), mat(col));
@@ -997,7 +1105,15 @@ const LV = {
       o.trees = new THREE.Group();
       for (const [x, z] of [[-.9, -.8], [.7, -.6], [-.3, .8], [1, .9]]) { const tr = new THREE.Group(), tk = new THREE.Mesh(new THREE.CylinderGeometry(.04, .07, .7, 6), mat([.36, .29, .22]));
         tk.position.y = .35; const cn = new THREE.Mesh(new THREE.IcosahedronGeometry(.38, 1), mat([.42, .48, .3])); cn.scale.y = .7; cn.position.y = .85; tk.castShadow = cn.castShadow = true; tr.add(tk, cn); tr.position.set(x, 0, z); o.trees.add(tr); }
-      g.add(o.char, o.grass, o.fungi, o.trees); E.o = o; done(); } } };
+      g.add(o.char, o.grass, o.fungi, o.trees);
+      // flows drawn on the cut face: RDX travels down with water; available metals sit in the upper layers
+      const FZ = W / 2 + .03, rdx = flow(500, 0x9fd36a, .07), met = flow(300, 0xd9d4cc, .06), rr2 = seeded(4), mx = Array.from({ length: 800 }, () => rr2() * (W - .2) - (W - .2) / 2);
+      g.add(rdx, met); o.mult = STAGES[0][4];
+      E.tick = () => { const m = o.mult, R = rdx.geometry.attributes.position, M2 = met.geometry.attributes.position, nr = Math.round(500 * m[5]), nm = Math.round(300 * m[2]);
+        for (let i = 0; i < 500; i++) { const t = rdx.userData.t[i] = (rdx.userData.t[i] + .0018) % 1, d = t * t * 16; R.setXYZ(i, i < nr ? mx[i] : 0, i < nr ? soilY(d) : 99, FZ); }
+        for (let i = 0; i < 300; i++) { const d = .2 + ((i * 7.31) % 1) * 1.1, wob = Math.sin(performance.now() / 900 + i) * .02; M2.setXYZ(i, i < nm ? mx[500 + i] + wob : 0, i < nm ? soilY(d) : 99, FZ); }
+        R.needsUpdate = M2.needsUpdate = true; };
+      E.o = o; done(); } } };
 
 const SE = {};
 function showEngine() {
@@ -1013,6 +1129,7 @@ function showEngine() {
   SE.ground = new THREE.Mesh(new THREE.CircleGeometry(1, 72), new THREE.MeshStandardMaterial({ roughness: .95 })); SE.ground.rotation.x = -Math.PI / 2; SE.ground.receiveShadow = true; scene.add(SE.ground);
   SE.tok = 0; SE.spots = []; SE.tick = null;
   SE.readout = html => { $('#s-readout').innerHTML = html; };
+  SE.card = html => { const c = $('#s-card'); c.hidden = !html; c.innerHTML = html || ''; };
   SE.resize = () => { const w = host.clientWidth, h = host.clientHeight; if (!w) return; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
   addEventListener('resize', SE.resize);
   // speech bubbles, same behaviour as level 4
@@ -1080,9 +1197,9 @@ function showLevel(i) {
     const [P, T] = fit(...C.views[b.dataset.view]);
     if (S.reduce) { E.cam.position.copy(P); E.ctl.target.copy(T); } else E.fly = { p0: E.cam.position.clone(), t0: E.ctl.target.clone(), P, T, s: performance.now() }; };
   const ctl = C.controls; $('#s-ctl-h').textContent = ctl.label;
-  $('#s-ctl').innerHTML = ctl.items.map(([b, s], j) => `<button type="button" aria-pressed="${j === 0}" data-i="${j}"><b>${b}</b><span>${s}</span></button>`).join('');
+  $('#s-ctl').classList.toggle('many', ctl.items.length > 4); $('#s-ctl').innerHTML = ctl.items.map(([b, s], j) => `<button type="button" aria-pressed="${j === 0}" data-i="${j}"><b>${b}</b><span>${s}</span></button>`).join('');
   $('#s-ctl').onclick = e => { const b = e.target.closest('button'); if (!b || !E.o) return; document.querySelectorAll('#s-ctl button').forEach(x => x.setAttribute('aria-pressed', x === b)); ctl.pick(E, +b.dataset.i, true); };
-  E.readout(''); $('#s-spots').innerHTML = ''; E.spots = [];
+  E.readout(''); E.card(''); $('#s-spots').innerHTML = ''; E.spots = [];
   const ld = $('#s-loading'); ld.hidden = false; ld.textContent = 'LOADING…';
   E.live = () => tok === E.tok;
   E.fail = () => { if (E.live()) ld.textContent = 'THE MODEL DID NOT LOAD. CHECK YOUR CONNECTION AND RELOAD.'; };
@@ -1095,11 +1212,28 @@ function showLevel(i) {
   host.hidden = false; E.resize();
 }
 let here = 3;
+const HOW = [
+  ['Two paints that match, until they don’t.', ['Tap each ★ to read what you are looking at.', 'Switch the light and the eye along the bottom; watch the seam between the two cards.', 'The number on the right is the colour difference: about 1 or more is visible.']],
+  ['A lens that reads materials.', ['Run the demo along the bottom: PLACE, SCAN, READ, PARTS.', 'Tap each ★ for the part it marks.', 'Drag, or use ▲ ◀ ▶ ▼ + −, to look around.']],
+  ['A chair grown like bone, and three pillows.', ['Tap each ★ on the frame, the shell and the pillows.', 'BOTH, FRAME, LATTICE along the bottom show each system alone.', 'PILLOWS, top left, flies to the pillows.']],
+  ['A prayer hall whose glass follows the sun.', ['Pick a day and a prayer time along the bottom; the sun moves and the glass recolours.', 'Tap each ★ on the building.', 'Views top left take you inside and up.']],
+  ['A table that shows a neighbourhood lost and rebuilt.', ['Step through BEFORE, NOW and REBUILT; the panel on the right explains every colour.', 'STACKING builds a wall from rubble, piece by piece.', 'Tap each ★ for the story behind it.']],
+  ['Soil, repaired over fifteen years.', ['Step through the six stages along the bottom, year 0 to 15+.', 'Watch the cut face: green is RDX moving down with water.', 'Tap each ★ on a layer to read it.']]];
+const seenHow = {}, READ = {};
+function howShow(i) { const h = $('#howto'), [goal, steps] = HOW[i];
+  h.innerHTML = `<b>LEVEL ${i + 1} · HOW TO PLAY</b><p class="goal">${goal}</p><ol>${steps.map(x => `<li>${x}</li>`).join('')}</ol><p class="route">Levels run from the smallest scale, 1 nm, to the largest, 1 km. Read every ★, then NEXT ›.</p><button type="button" id="how-ok" class="worn">PLAY</button>`;
+  h.hidden = false; $('#how-ok').onclick = () => { h.hidden = true; }; $('#how-ok').focus({ preventScroll: true }); }
+function progress() { const sec = here === 3 ? $('#level') : $('#show'), n = sec.querySelectorAll('.spot').length, r = (READ[here] || new Set()).size;
+  document.querySelectorAll('.js-next .cnt').forEach(c => c.textContent = n ? ` ${Math.min(r, n)}/${n}★` : '');
+  document.querySelectorAll('.js-next').forEach(b => b.classList.toggle('ready', n > 0 && r >= n)); }
+document.addEventListener('click', e => { const sp = e.target.closest('.spot'); if (!sp) return; (READ[here] = READ[here] || new Set()).add(sp.getAttribute('aria-label')); progress(); }, true);
+setInterval(progress, 1500);
 function goLevel(i) {
   closeSheets(); here = i;
   if (i === 3) { $('#show').hidden = true; if (SE.close) SE.close(); levelInit(); $('#level').hidden = false; L.resize(); }
   else { $('#level').hidden = true; showLevel(i); }
   try { history.replaceState(null, '', '#level-' + (i + 1)); } catch (e) {}
+  if (!seenHow[i]) { seenHow[i] = 1; setTimeout(() => howShow(i), 600); }
   drawLevels();
 }
 function drawLevels() {
@@ -1107,6 +1241,7 @@ function drawLevels() {
 }
 $('#levels').onclick = e => { const b = e.target.closest('[data-l]'); if (b) goLevel(+b.dataset.l); };
 document.querySelectorAll('.js-next').forEach(b => b.onclick = () => goLevel((here + 1) % 6));
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#howto').hidden) $('#howto').hidden = true; }, true);
 document.querySelectorAll('.js-menu').forEach(b => b.onclick = () => openSheet('#sheet-menu'));
 document.querySelectorAll('.js-set').forEach(b => b.onclick = () => openSheet('#sheet-settings'));
 drawLevels();
